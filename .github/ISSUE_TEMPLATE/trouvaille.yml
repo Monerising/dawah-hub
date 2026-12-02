@@ -9,6 +9,17 @@ body:
         Écrivez ou collez votre trouvaille. L'assistant la rangera au bon endroit de la carte et du glossaire, la reliera à l'existant et signalera les doublons ou contradictions.
         **Rien n'est publié automatiquement** : une proposition de modification est ouverte, puis un membre de l'équipe la relit et la valide.
   - type: dropdown
+    id: auteur
+    attributes:
+      label: Auteur
+      description: Qui a trouvé ou écrit ce contenu ? Il sera crédité sur la carte.
+      options:
+        - Samir
+        - Jallal Din
+        - Abd-Aldjalil
+    validations:
+      required: true
+  - type: dropdown
     id: type
     attributes:
       label: Type de trouvaille
