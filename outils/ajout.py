@@ -17,16 +17,16 @@ from glossaire import ajouter_terme
 
 issue = json.loads((d / ".trouvaille" / "issue.json").read_text(encoding="utf-8"))
 ajout = json.loads((d / ".trouvaille" / "ajout.json").read_text(encoding="utf-8"))
-EQUIPE = ["Samir", "Jallal Din", "Abd-Aldjalil"]
+carte_f = d / "carte.json"
+carte = json.loads(carte_f.read_text(encoding="utf-8"))
 # Le formulaire produit « ### Auteur » suivi du nom choisi dans la liste déroulante.
 corps = issue.get("body") or ""
 m = re.search(r"^###\s*Auteur\s*\n+\s*(.+?)\s*$", corps, re.M)
 auteur = m.group(1).strip() if m else ""
+EQUIPE = carte["meta"].get("equipe", ["Samir", "Jallal Din", "Abd-Aldjalil"])
 if auteur not in EQUIPE:
     sys.exit(f"Auteur absent ou inconnu dans la trouvaille : « {auteur} ». Attendu : {', '.join(EQUIPE)}. Rien n'a été modifié.")
 contrib = {"auteur": auteur, "date": issue["createdAt"][:10], "issue": issue["number"]}
-carte_f = d / "carte.json"
-carte = json.loads(carte_f.read_text(encoding="utf-8"))
 noeuds = {n["id"]: n for n in carte["noeuds"]}
 profils = {p["id"]: p for p in carte["profils"]}
 erreurs, notes = [], []
