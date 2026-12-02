@@ -1,7 +1,7 @@
 {
   "meta": {
     "titre": "Carte GORAP — Da'wah Squad Hub",
-    "version": "0.3",
+    "version": "0.4",
     "date": "2026-12-02",
     "statut": "Brouillon : aucune fiche n'est validée. Tout contenu reste « à vérifier » tant qu'un relecteur humain ne l'a pas contrôlé.",
     "provenance": {
@@ -207,7 +207,15 @@
       "a_verifier": [
         "Citation d'Ibn Taymiyya : aucune référence d'ouvrage donnée.",
         "« Environ 1/3 du Coran » : estimation non sourcée.",
-        "Ilyas : le passage complet est 37:123-126, le document ne cite que 37:123."
+        "Ilyas : le passage complet est 37:123-126, le document ne cite que 37:123.",
+        "Définition d'al-Rāghib : le texte vérifié des Mufradāt dit seulement « الحثّ على قصده » ; « par la parole ou l'action, avec le désir de l'attirer » n'y figure pas mot pour mot. Retrouver l'ouvrage qui cite cette formulation complète ou s'en tenir au texte vérifié."
+      ],
+      "apports": [
+        {
+          "auteur": "Jallal Din",
+          "date": "2026-12-02",
+          "texte": "Définition linguistique attribuée à al-Rāghib al-Iṣfahānī : « le fait de pousser une personne vers une chose par la parole ou l'action, avec le désir de l'attirer ». Dans al-Mufradāt fī gharīb al-Qurʾān (racine دعا), on lit : « والدُّعَاءُ إلى الشيء: الحثّ على قصده » (appeler à une chose, c'est inciter à s'y diriger)."
+        }
       ]
     },
     {
@@ -389,6 +397,62 @@
       ],
       "a_verifier": [
         "Affirmation anthropologique « la plupart des civilisations » à sourcer."
+      ],
+      "liens": [
+        "F-razi"
+      ]
+    },
+    {
+      "id": "F-razi",
+      "parent": "F-appele",
+      "etape": "F",
+      "type": "methode",
+      "titre": "Lecture d'al-Rāzī : trois preuves, trois publics, le jadal à part",
+      "resume": "Dans Mafātīḥ al-Ghayb, al-Rāzī lit 16:125 comme trois sortes de preuves adaptées à trois sortes de personnes, et précise que le jadal n'est pas un appel mais un moyen de réduire au silence le contradicteur.",
+      "points": [
+        "Contexte : Allah a ordonné au Prophète ﷺ de suivre Abraham, puis a précisé en quoi le suivre (16:123-125).",
+        "Ḥikmah = la preuve catégorique (الحجة القطعية المفيدة للعقائد اليقينية), pour « les parfaits » qui cherchent les connaissances certaines.",
+        "Mawʿiẓah ḥasanah = les indices présomptifs et preuves persuasives (الأمارات الظنية والدلائل الإقناعية), pour la majorité restée sur la fitrah, droite mais sans science approfondie.",
+        "Jadal = les preuves destinées à contraindre et réduire au silence l'adversaire (إلزام الخصوم وإفحامهم), pour ceux que domine l'esprit de dispute.",
+        "« Quant au jadal, il ne relève pas de l'appel » (أما الجدل فليس من باب الدعوة) : le verset ne nomme que la ḥikmah et la mawʿiẓah comme appel.",
+        "Bon jadal : partir de prémisses admises par tous ou par l'interlocuteur lui-même. Mauvais jadal : prémisses fausses imposées par la ruse et la chicane, indigne des gens de bien.",
+        "Conséquence : la guidance ne dépend pas du dāʿī ; Allah connaît mieux ceux qui s'égarent et ceux qui sont guidés."
+      ],
+      "refs": [
+        "Coran 16:125",
+        "Coran 16:123",
+        "Coran 29:46",
+        "al-Rāzī, Mafātīḥ al-Ghayb, sur 16:125"
+      ],
+      "sources": [],
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Abd-Aldjalil",
+        "date": "2026-12-02"
+      },
+      "profils": [
+        "athee",
+        "agnostique",
+        "chretien",
+        "indifferent",
+        "curieux"
+      ],
+      "liens": [
+        "F-appele",
+        "I-bonsens",
+        "I-raisonnements"
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Adaptation pratique proposée avec la trouvaille (infographie « Une méthode de daʿwa pour aujourd'hui ») : dans la rue, questions ouvertes et exhortation simple ; à la mosquée, enseignement solide ; avec les proches, écoute et rappel bienveillant ; en ligne, contenus éducatifs sans polémique. Méthode en 5 temps : établir le contact, comprendre les besoins, choisir la méthode, adapter le discours, conclure avec sagesse en laissant une ouverture. Ce n'est pas du texte d'al-Rāzī mais une adaptation moderne."
+        }
+      ],
+      "vigilance": [
+        "Divergence avec la base : le document (Fiqh de la daʿwah) fait de la ḥikmah le registre de ceux à qui il suffit de savoir que cela vient de Dieu, et du jidāl le registre principal du GORAP. Pour al-Rāzī, la ḥikmah est la preuve certaine pour l'élite et le jadal n'est pas un appel. Les deux lectures se concilient si l'on voit le GORAP comme de la ḥikmah (preuves rationnelles certaines) pratiquée avec les règles du bon jadal (prémisses admises par l'interlocuteur : voir l'accord de bon sens).",
+        "Attribution vérifiée sur le texte de Mafātīḥ al-Ghayb (quran-tafsir.net, sourate 16, verset 125) pour les trois preuves, les trois catégories, le jadal hors de l'appel et les deux sortes de jadal. Mafātīḥ al-Ghayb a été achevé par des élèves d'al-Rāzī : la part exacte de chacun n'est pas indiquée.",
+        "Ibn ʿĀdil (al-Lubāb) reprend la division des preuves mais pas les trois catégories de personnes ; d'autres tafsīrs lisent ḥikmah comme le Coran. Présenter cette lecture comme celle d'al-Rāzī, pas comme le sens unique du verset."
       ]
     },
     {
@@ -1934,6 +1998,53 @@
       "provenance": "doc",
       "profils": [
         "chretien"
+      ],
+      "liens": [
+        "P-religion-nouvelle"
+      ]
+    },
+    {
+      "id": "P-religion-nouvelle",
+      "parent": "P",
+      "etape": "P",
+      "type": "objection",
+      "titre": "« L'islam, une religion nouvelle ? » (2:133)",
+      "resume": "Au moment de mourir, Jacob demande à ses fils ce qu'ils adoreront après lui. Ils répondent : la divinité de tes pères Abraham, Ismaël et Isaac, Dieu unique, « et nous Lui sommes soumis (muslimūn) ». Pour le Coran, l'islam n'est pas une religion née au VIIe siècle mais la soumission au Dieu unique prêchée par toute la lignée d'Abraham.",
+      "points": [
+        "Texte : أَمْ كُنتُمْ شُهَدَاءَ إِذْ حَضَرَ يَعْقُوبَ الْمَوْتُ إِذْ قَالَ لِبَنِيهِ مَا تَعْبُدُونَ مِن بَعْدِي قَالُوا نَعْبُدُ إِلَٰهَكَ وَإِلَٰهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ إِلَٰهًا وَاحِدًا وَنَحْنُ لَهُ مُسْلِمُونَ",
+        "Traduction : « Étiez-vous témoins quand la mort se présenta à Jacob et qu'il dit à ses fils : “Qu'adorerez-vous après moi ?” Ils répondirent : “Nous adorerons ta divinité et la divinité de tes pères, Abraham, Ismaël et Isaac, Divinité unique, et à laquelle nous sommes soumis.” »",
+        "Un seul Dieu : tawḥīd explicite, transmis de père en fils.",
+        "Une seule lignée : Abraham, Ismaël (ancêtre des Arabes) et Isaac (dont descendent, par Jacob, les douze tribus d'Israël). Arabes et Israélites partagent la même foi d'origine.",
+        "Ils se disent muslimūn : « musulman » désigne d'abord celui qui se soumet à Dieu, pas l'adepte d'une religion nouvelle.",
+        "Usage : répondre à « l'islam est une religion récente » et montrer à un chrétien ou un juif que l'islam se réclame de la foi d'Abraham."
+      ],
+      "refs": [
+        "Coran 2:133"
+      ],
+      "sources": [],
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Jallal Din",
+        "date": "2026-12-02"
+      },
+      "profils": [
+        "chretien",
+        "curieux",
+        "indifferent"
+      ],
+      "liens": [
+        "P-prophetes",
+        "R-universel",
+        "F-appel"
+      ],
+      "vigilance": [
+        "Doublon partiel avec « Un même message pour tous les prophètes » (21:25, 16:36) : ce nœud en est l'illustration concrète, centrée sur la lignée d'Abraham.",
+        "Nuance : les douze tribus descendent de Jacob (Isrāʾīl), fils d'Isaac. Isaac en est l'ancêtre, pas le père direct.",
+        "Le verset ne prouve rien à quelqu'un qui rejette le Coran : l'utiliser pour expliquer comment l'islam se comprend lui-même, ou après l'étape R. Le récit de la mort de Jacob ne figure pas sous cette forme dans la Bible.",
+        "[Ajout IA] Versets proches à exploiter : 2:132 (testament d'Abraham et de Jacob à leurs fils), 3:67 (Abraham n'était ni juif ni chrétien, mais ḥanīf, muslim), 22:78 (« la religion de votre père Abraham ; c'est lui qui vous a nommés muslimūn »)."
+      ],
+      "a_verifier": [
+        "Références 2:132, 3:67 et 22:78 (ajout IA) à relire avant usage en formation."
       ]
     },
     {
@@ -2241,6 +2352,10 @@
           "conseil": "Jésus et Muhammad ﷺ, même message."
         },
         {
+          "noeud": "P-religion-nouvelle",
+          "conseil": "Abraham, Ismaël, Isaac et Jacob : une même foi, celle des muslimūn (2:133)."
+        },
+        {
           "noeud": "R-preservation",
           "conseil": "Puis P et invitation."
         }
@@ -2423,6 +2538,32 @@
       "sources": [
         "https://www.islamic-awareness.org/quran/contrad/external/haman.html",
         "https://answering-islam.org/authors/katz/haman/bucaille.html"
+      ]
+    },
+    {
+      "sujet": "16:125 : la lecture des trois catégories de personnes est-elle d'al-Rāzī ?",
+      "conclusion": "Oui. Mafātīḥ al-Ghayb distingue preuve certaine (ḥikmah), preuves persuasives (mawʿiẓah) et jadal, trois catégories de personnes, et dit « أما الجدل فليس من باب الدعوة ». L'adaptation (rue, mosquée, en ligne, méthode en 5 temps) est moderne.",
+      "statut": "tranché",
+      "sources": [
+        "https://quran-tafsir.net/alrazy/sura16-aya125.html",
+        "https://quran-tafsir.net/adel/sura16-aya125.html"
+      ]
+    },
+    {
+      "sujet": "Définition de la daʿwa par al-Rāghib al-Iṣfahānī",
+      "conclusion": "Les Mufradāt donnent « الدعاء إلى الشيء: الحثّ على قصده ». La formulation française complète (parole ou action, désir d'attirer) n'a pas été retrouvée chez lui.",
+      "statut": "à vérifier",
+      "sources": [
+        "https://arabiclexicon.hawramani.com/%d8%af%d8%b9%d8%a7/?book=33"
+      ]
+    },
+    {
+      "sujet": "Coran 2:133 (trouvaille de Jallal Din)",
+      "conclusion": "Numéro confirmé (al-Baqara 133). Nuance : les douze tribus descendent de Jacob, fils d'Isaac.",
+      "statut": "tranché",
+      "sources": [
+        "https://quran.com/2/133",
+        "https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya133.html"
       ]
     }
   ]
