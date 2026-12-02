@@ -47,6 +47,7 @@ jobs:
         run: |
           mkdir -p .trouvaille
           gh issue view "$NUM" --repo "$GITHUB_REPOSITORY" --json number,title,author,body,createdAt > .trouvaille/issue.json
+          python3 outils/index.py
 
       - name: Intégrer avec Claude
         uses: anthropics/claude-code-action@v1
@@ -54,12 +55,13 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Lis .github/consignes-trouvaille.md et applique ces consignes à la trouvaille n° ${{ github.event.issue.number }}, dont le contenu est dans .trouvaille/issue.json.
+            Lis .github/consignes-trouvaille.md et applique ces consignes à la trouvaille n° ${{ github.event.issue.number }} (.trouvaille/issue.json).
+          # Sonnet + index compact + plafond de tours : environ 0,10 à 0,20 $ par trouvaille.
           claude_args: >-
-            --model claude-opus-5-5
-            --max-turns 60
+            --model claude-sonnet-5-5
+            --max-turns 15
             --permission-mode acceptEdits
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3 build.py),Bash(python3 outils/glossaire.py:*)"
+            --allowedTools "Read,Write,Grep,Bash(python3 outils/ajout.py)"
 
       - name: Vérifier la carte
         run: python3 build.py
