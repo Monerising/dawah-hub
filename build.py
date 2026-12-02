@@ -4,7 +4,7 @@ import json, pathlib
 d = pathlib.Path(__file__).parent
 carte = json.loads((d / "carte.json").read_text(encoding="utf-8"))
 # Le glossaire se modifie dans glossaire.xlsx ; glossaire.json et glossaire.csv en sont régénérés.
-PV = {"Documents": "doc", "Ajout IA": "ajout", "Documents + ajout": "mixte"}
+PV = {"Documents": "doc", "Ajout IA": "ajout", "Documents + ajout": "mixte", "Apport équipe": "apport"}
 gloss = []
 if (d / "glossaire.xlsx").exists():
     import openpyxl, csv
@@ -24,6 +24,10 @@ ids = {n["id"] for n in carte["noeuds"]}
 for n in carte["noeuds"]:
     assert n["parent"] is None or n["parent"] in ids, f"parent inconnu : {n['id']}"
     for l in n.get("liens", []): assert l in ids, f"lien inconnu {l} dans {n['id']}"
+PROVS = set(carte["meta"]["provenance"])
+for n in carte["noeuds"] + carte["profils"]:
+    assert n.get("provenance") in PROVS, f"provenance inconnue dans {n['id']} : {n.get('provenance')}"
+assert len(ids) == len(carte["noeuds"]), "identifiant en double dans carte.json"
 for p in carte["profils"]:
     for s in p["parcours"]: assert s["noeud"] in ids, f"parcours {p['id']} : {s['noeud']}"
 for t in gloss:

@@ -7,7 +7,8 @@
     "provenance": {
       "doc": "Tiré des documents fournis par l'équipe (supports iERA / Mission Dawah dans /knowledge).",
       "ajout": "Ajout de l'assistant (connaissances générales ou analyse critique). À sourcer avant usage.",
-      "mixte": "Contenu des documents, complété ou corrigé par l'assistant (les ajouts sont signalés dans le texte)."
+      "mixte": "Contenu des documents, complété ou corrigé par l'assistant (les ajouts sont signalés dans le texte).",
+      "apport": "Apport de l'équipe, envoyé par le formulaire « Proposer une trouvaille » et rangé par l'assistant. À relire et sourcer avant usage."
     },
     "types": {
       "etape": "Étape GORAP",
@@ -18,7 +19,8 @@
     },
     "regles": [
       "Les « signes du monde naturel » (lectures scientifiques de versets) ne sont jamais présentés comme argument principal : on les évoque en complément, avec prudence, après les arguments de fond."
-    ]
+    ],
+    "depot": "Monerising/dawah-hub"
   },
   "etapes": [
     {

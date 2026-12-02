@@ -1,0 +1,61 @@
+name: Proposer une trouvaille
+description: Un argument, une source, une idée, un profil d'interlocuteur… à intégrer à la carte GORAP.
+title: "Trouvaille : "
+labels: ["trouvaille"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Écrivez ou collez votre trouvaille. L'assistant la rangera au bon endroit de la carte et du glossaire, la reliera à l'existant et signalera les doublons ou contradictions.
+        **Rien n'est publié automatiquement** : une proposition de modification est ouverte, puis un membre de l'équipe la relit et la valide.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type de trouvaille
+      options:
+        - Argument
+        - Objection et réponse
+        - Source / référence
+        - Idée / méthode
+        - Profil d'interlocuteur
+        - Terme pour le glossaire
+        - Autre
+    validations:
+      required: true
+  - type: dropdown
+    id: etape
+    attributes:
+      label: Étape GORAP concernée (si vous savez)
+      options:
+        - Je ne sais pas
+        - Socle du dāʿī
+        - Initiation / accord de bon sens
+        - G — Dieu
+        - O — Unicité
+        - Lien entre G-O et R-P
+        - R — Révélation
+        - P — Prophétie
+        - Chahāda
+    validations:
+      required: false
+  - type: textarea
+    id: contenu
+    attributes:
+      label: Contenu
+      description: Le texte de la trouvaille, aussi brut que vous voulez (notes, extrait, idée…).
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Références exactes si possible (sourate:verset, recueil et numéro de hadith, livre et page, lien). Laissez vide si vous n'en avez pas, la trouvaille sera marquée « à vérifier ».
+    validations:
+      required: false
+  - type: input
+    id: profils
+    attributes:
+      label: Profils d'interlocuteurs concernés
+      description: Par exemple athée, agnostique, chrétien, indifférent, curieux.
+    validations:
+      required: false

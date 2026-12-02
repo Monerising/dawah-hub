@@ -16,6 +16,7 @@
   --warn-fg: #8a4b00;
   --warn-dot: #e08a00;
   --ajout: #7b55c7;
+  --apport: #b02f7c;
   --e-F: #7a6a55; --e-I: #4f6d8a; --e-G: #2f6fd0; --e-O: #138a72;
   --e-L: #7b55c7; --e-R: #b96f0c; --e-P: #c2414b; --e-S: #5f7d22; --e-root: #17212b;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -25,14 +26,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #11171d; --surface: #182028; --surface-2: #212b35; --fg: #e6ebf0; --muted: #9aa7b4; --line: #2e3a46;
-    --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0;
+    --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0; --apport: #f08cc4;
     --e-F: #b9a68a; --e-I: #8fb0d0; --e-G: #6fa3f2; --e-O: #4cc7a9; --e-L: #b49cf0; --e-R: #eaa94a; --e-P: #f07a83; --e-S: #a3c766; --e-root: #e6ebf0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #11171d; --surface: #182028; --surface-2: #212b35; --fg: #e6ebf0; --muted: #9aa7b4; --line: #2e3a46;
-  --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0;
+  --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0; --apport: #f08cc4;
   --e-F: #b9a68a; --e-I: #8fb0d0; --e-G: #6fa3f2; --e-O: #4cc7a9; --e-L: #b49cf0; --e-R: #eaa94a; --e-P: #f07a83; --e-S: #a3c766; --e-root: #e6ebf0;
   color-scheme: dark;
 }
@@ -53,7 +54,9 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; b
 nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
 nav.tabs a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; white-space: nowrap; font-weight: 700; font-size: 0.9rem; }
 nav.tabs a[aria-current="page"] { color: var(--fg); background: var(--surface-2); }
-.status { margin-left: auto; font-size: 0.8rem; color: var(--warn-fg); background: var(--warn-bg); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.propose { margin-left: auto; text-decoration: none; font-weight: 700; font-size: 0.85rem; color: #fff; background: var(--accent); padding: 5px 12px; border-radius: 6px; white-space: nowrap; }
+.propose:hover { filter: brightness(1.1); }
+.status { font-size: 0.8rem; color: var(--warn-fg); background: var(--warn-bg); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
 
 main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .view { flex: 1; min-height: 0; }
@@ -105,6 +108,7 @@ aside.detail { border-left: 1px solid var(--line); background: var(--surface); o
 .chip.doc { border-color: var(--accent); color: var(--accent); }
 .chip.ajout { border-style: dashed; border-color: var(--ajout); color: var(--ajout); }
 .chip.mixte { border-color: var(--ajout); color: var(--ajout); }
+.chip.apport { border-color: var(--apport); color: var(--apport); border-width: 2px; }
 .detail h2 { font-size: 1.35rem; }
 .detail p { margin: 0; }
 .detail h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-body); margin-bottom: 6px; }
@@ -116,6 +120,7 @@ aside.detail { border-left: 1px solid var(--line); background: var(--surface); o
 .verif li::marker { content: "☐  "; }
 .src { font-size: 0.85rem; color: var(--muted); }
 .src b { color: var(--fg); font-weight: 700; }
+.src a, .propose-link { color: var(--accent); }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
 .empty { color: var(--muted); }
 .empty h2 { color: var(--fg); margin-bottom: 8px; }
@@ -160,6 +165,7 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
   .legend:not([open]) { max-width: 160px; }
   .gl-item { grid-template-columns: 1fr; }
   .status { margin-left: 0; }
+  .propose { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -172,6 +178,7 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
     <a href="#glossaire" data-v="glossaire">Glossaire</a>
     <a href="#sources" data-v="sources">Sources et vigilance</a>
   </nav>
+  <a class="propose" id="propose" href="https://github.com/Monerising/dawah-hub/issues/new?template=trouvaille.yml" target="_blank" rel="noopener">+ Proposer une trouvaille</a>
   <span class="status" title="Aucun contenu n'est encore validé par un relecteur">Brouillon · à valider</span>
 </header>
 
@@ -188,7 +195,7 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
           <option value="">Tous les profils</option>
         </select>
         <button class="btn" id="b-verif" aria-pressed="false">À vérifier</button>
-        <button class="btn" id="b-ajout" aria-pressed="false">Ajouts IA</button>
+        <button class="btn" id="b-ajout" aria-pressed="false">Ajouts IA et équipe</button>
         <button class="btn" id="b-expand">Tout déplier</button>
         <button class="btn" id="b-fit">Recentrer</button>
       </div>
@@ -205,6 +212,7 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Documents</span>
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--surface)" stroke="var(--ajout)" stroke-width="1.6" stroke-dasharray="2 1.6"/></svg>Ajout IA</span>
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--ajout)" stroke-width="1.6"/></svg>Documents + ajout</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--apport)" stroke-width="2"/></svg>Apport équipe</span>
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="var(--warn-dot)"/></svg>À vérifier</span>
         </div>
       </details>
@@ -245,7 +253,7 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
       <div class="alerts" id="alerts"></div>
       <div class="note-box">
         <h3>Enrichir la carte</h3>
-        <p class="lede">Les données sont dans <code>carte.json</code> et <code>glossaire.json</code> (dossier <code>carte-gorap</code> du projet). Pour ajouter un argument, une source ou un profil, envoyez-le dans le fil du projet : il sera placé sous la bonne étape, relié à l'existant, et les doublons ou contradictions seront signalés ici.</p>
+        <p class="lede">Pour ajouter un argument, une source, une idée ou un profil, utilisez le bouton <a class="propose-link" href="https://github.com/Monerising/dawah-hub/issues/new?template=trouvaille.yml" target="_blank" rel="noopener">Proposer une trouvaille</a> (compte GitHub nécessaire). L'assistant la range sous la bonne étape, la relie à l'existant et signale les doublons ou contradictions dans une proposition de modification. Elle n'apparaît sur la carte qu'après relecture et validation par l'équipe, marquée « Apport équipe ».</p>
       </div>
     </div>
   </section>
@@ -264,7 +272,7 @@ const docs = new Map(CARTE.sources.map(s => [s.id, s]));
 const profils = new Map(CARTE.profils.map(p => [p.id, p]));
 const stepColor = id => `var(--e-${id || "root"})`;
 const TYPES = CARTE.meta.types;
-const PROV = { doc: "Documents", ajout: "Ajout IA", mixte: "Documents + ajout" };
+const PROV = { doc: "Documents", ajout: "Ajout IA", mixte: "Documents + ajout", apport: "Apport équipe" };
 const needsCheck = n => (n.a_verifier && n.a_verifier.length) || (n.vigilance && n.vigilance.length);
 const glossFor = id => GLOSSAIRE.filter(t => t.noeuds.includes(id));
 $("#ver").textContent = `v${CARTE.meta.version} · ${new Date(CARTE.meta.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}`;
@@ -299,6 +307,7 @@ function shape(sel) {
     el.attr("class", "mk");
     if (prov === "ajout") el.attr("fill", "var(--surface)").attr("stroke", "var(--ajout)").attr("stroke-width", 2).attr("stroke-dasharray", "3 2");
     else if (prov === "mixte") el.attr("fill", c).attr("stroke", "var(--ajout)").attr("stroke-width", 2);
+    else if (prov === "apport") el.attr("fill", c).attr("stroke", "var(--apport)").attr("stroke-width", 2.5);
     else el.attr("fill", c).attr("stroke", "var(--bg)").attr("stroke-width", 1.5);
     if (d._children && !d.children) s.insert("circle", ".mk").attr("class", "mk").attr("r", r + 4).attr("fill", "none").attr("stroke", c).attr("stroke-width", 1.4).attr("stroke-dasharray", "2 2");
     if (needsCheck(d.data)) s.append("circle").attr("class", "mk").attr("cx", 7).attr("cy", -7).attr("r", 3.2).attr("fill", "var(--warn-dot)");
@@ -412,6 +421,7 @@ function renderDetail(n) {
     ${n.refs && n.refs.length ? `<div><h3>Références citées</h3><div class="refs">${n.refs.map(r => `<span class="ref">${esc(r)}</span>`).join("")}</div></div>` : ""}
     ${n.vigilance && n.vigilance.length ? list("Points de vigilance", n.vigilance, "warn") : ""}
     ${n.a_verifier && n.a_verifier.length ? `<div class="warn verif"><h3>À vérifier avant validation</h3><ul>${n.a_verifier.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${n.contribution ? `<div class="src">Proposé par ${esc(n.contribution.auteur)} le ${esc(n.contribution.date)} · <a href="https://github.com/${esc(CARTE.meta.depot)}/issues/${Number(n.contribution.issue)}" target="_blank" rel="noopener">trouvaille n° ${Number(n.contribution.issue)}</a></div>` : ""}
     ${n.sources && n.sources.length ? `<div><h3>Sources</h3><ul class="src">${n.sources.map(s => `<li><b>${esc(docs.get(s.doc)?.titre || s.doc)}</b>${s.loc ? ` — ${esc(s.loc)}` : ""}</li>`).join("")}</ul></div>` : ""}
     ${kids.length ? `<div><h3>Contient</h3><ul>${kids.map(k => `<li><button class="linkbtn" data-go="${k.id}">${esc(k.titre)}</button></li>`).join("")}</ul></div>` : ""}
     ${n.liens && n.liens.length ? `<div><h3>Voir aussi</h3><ul>${n.liens.map(l => `<li><button class="linkbtn" data-go="${l}">${esc(byId.get(l)?.titre)}</button></li>`).join("")}</ul></div>` : ""}
@@ -491,7 +501,7 @@ function renderGloss() {
   $("#gcount").textContent = `${items.length} terme${items.length > 1 ? "s" : ""}`;
   $("#gl").innerHTML = items.map(t => `<div class="gl-item"><dt>${esc(t.terme)}${t.arabe ? `<span class="ar" lang="ar">${esc(t.arabe)}</span>` : ""}</dt>
     <dd><span>${esc(t.definition)}</span><div class="chips"><span class="chip ${t.provenance}">${PROV[t.provenance]}</span>${t.noeuds.map(id => `<button class="chip linkbtn" style="text-decoration:none" data-open="${id}">→ ${esc(byId.get(id)?.titre)}</button>`).join("")}</div></dd></div>`).join("")
-    || `<p class="empty">Aucun terme ne correspond. Proposez-le dans le fil du projet pour l'ajouter.</p>`;
+    || `<p class="empty">Aucun terme ne correspond. Proposez-le avec le bouton « Proposer une trouvaille ».</p>`;
 }
 $("#gq").addEventListener("input", renderGloss);
 $("#gl").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) { location.hash = "carte"; setTimeout(() => select(o.dataset.open), 60); } });
