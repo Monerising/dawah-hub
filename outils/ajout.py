@@ -74,7 +74,7 @@ sauvegarde = (carte_f.read_bytes(), gloss_f.read_bytes())
 carte_f.write_text(json.dumps(carte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 for t in ajout.get("termes", []):
     try:
-        ajouter_terme(t["terme"], t.get("arabe", ""), t["definition"], "Apport équipe", ",".join(t.get("noeuds", [])), auteur)
+        ajouter_terme(t["terme"], t.get("arabe", ""), t["definition"], "Ajout équipe", ",".join(t.get("noeuds", [])), auteur)
         notes.append(f"terme ajouté : {t['terme']}")
     except ValueError as e:
         notes.append(str(e))
