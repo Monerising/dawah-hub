@@ -88,7 +88,7 @@
   },
   {
     "terme": "Daʿwah",
-    "definition": "Racine d-ʿ-w : appeler, inviter. Au sens islamique, l'appel à l'islam, qui englobe « ordonner le bien et interdire le mal ». Chez iERA : l'appel des non-musulmans à l'islam.",
+    "definition": "Racine d-ʿ-w : appeler, inviter. Au sens islamique, l'appel à l'islam, qui englobe « ordonner le bien et interdire le mal ». Chez iERA : l'appel des non-musulmans à l'islam. [Ajout équipe · Jallal Din] Définition linguistique d'al-Rāghib al-Iṣfahānī (al-Mufradāt) : « الدعاء إلى الشيء: الحثّ على قصده », inciter quelqu'un à se diriger vers une chose.",
     "provenance": "doc",
     "noeuds": [
       "F-def"
@@ -159,7 +159,8 @@
     "definition": "Sagesse. Premier des trois registres de 16:125 ; le Fiqh de la daʿwah l'interprète comme le Coran et la Sunna, adaptés à ceux à qui il suffit de savoir qu'une chose vient de Dieu.",
     "provenance": "doc",
     "noeuds": [
-      "F-appele"
+      "F-appele",
+      "F-razi"
     ],
     "statut": "À vérifier",
     "arabe": "حكمة"
@@ -213,10 +214,11 @@
   },
   {
     "terme": "Jidāl bi-llatī hiya aḥsan",
-    "definition": "« Discuter avec eux de la meilleure façon » (16:125). Registre destiné à ceux qui demandent une explication rationnelle ; c'est le registre principal du GORAP.",
+    "definition": "« Discuter avec eux de la meilleure façon » (16:125). Registre destiné à ceux qui demandent une explication rationnelle ; c'est le registre principal du GORAP. [Ajout équipe · Abd-Aldjalil] Pour al-Rāzī, le jadal n'est pas un appel mais un moyen de réduire au silence le contradicteur ; le bon jadal part de prémisses admises par l'interlocuteur.",
     "provenance": "doc",
     "noeuds": [
-      "F-appele"
+      "F-appele",
+      "F-razi"
     ],
     "statut": "À vérifier",
     "arabe": "جادلهم بالتي هي أحسن"
@@ -246,7 +248,8 @@
     "definition": "« Belle exhortation » (16:125) : un rappel touchant (la mort, l'au-delà), pour ceux que le cœur mène davantage que l'argument.",
     "provenance": "doc",
     "noeuds": [
-      "F-appele"
+      "F-appele",
+      "F-razi"
     ],
     "statut": "À vérifier",
     "arabe": "موعظة حسنة"
@@ -444,5 +447,17 @@
     ],
     "statut": "À vérifier",
     "arabe": "واجب الوجود"
+  },
+  {
+    "terme": "Muslim / muslimūn",
+    "definition": "Celui qui se soumet à Dieu. Le Coran donne ce nom à Abraham, Ismaël, Isaac, Jacob et ses fils (2:133) : l'islam s'y présente comme la religion de tous les prophètes, pas comme une religion nouvelle.",
+    "provenance": "apport",
+    "noeuds": [
+      "P-religion-nouvelle",
+      "P-prophetes"
+    ],
+    "statut": "À vérifier",
+    "arabe": "مسلم / مسلمون",
+    "auteur": "Jallal Din"
   }
 ]
