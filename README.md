@@ -35,5 +35,5 @@ Le bouton **« + Proposer une trouvaille »** de la carte ouvre un formulaire Gi
 Réglages nécessaires (une seule fois) :
 
 - *Settings > Secrets and variables > Actions* : secret `ANTHROPIC_API_KEY` (clé API Anthropic).
-- *Settings > Actions > General > Workflow permissions* : cocher « Allow GitHub Actions to create and approve pull requests ».
+- Facultatif : *Settings > Actions > General > Workflow permissions*, cocher « Allow GitHub Actions to create and approve pull requests » (si la case est grisée, c'est un réglage de l'organisation Monerising). Sans ce réglage, l'action pousse quand même la branche et donne dans la trouvaille un lien pour ouvrir la PR en un clic.
 - Ajouter les membres de l'équipe comme collaborateurs du dépôt.

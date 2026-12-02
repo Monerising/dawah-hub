@@ -75,8 +75,11 @@ jobs:
           } > "$RUNNER_TEMP/description.md"
           rm -rf .trouvaille
 
+      # Si l'organisation interdit aux Actions de créer des PR, la branche est quand même poussée :
+      # le commentaire donne alors un lien pour ouvrir la PR en un clic (le texte est dans le commentaire).
       - name: Ouvrir la proposition de modification
         id: pr
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           branch: trouvaille/${{ github.event.issue.number }}
@@ -90,10 +93,14 @@ jobs:
         if: always()
         env:
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          PR_OUTCOME: ${{ steps.pr.outcome }}
+          BRANCH: trouvaille/${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -n "$PR_URL" ]; then
             msg="Merci ! La trouvaille a été rangée dans une proposition de modification : $PR_URL. Elle sera publiée après relecture par l'équipe."
+          elif [ "$PR_OUTCOME" = "failure" ] && git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            msg="$(printf 'La trouvaille a été intégrée sur la branche `%s`, mais GitHub ne permet pas à l'\''action d'\''ouvrir la proposition elle-même.\n\n**Un membre de l'\''équipe doit cliquer ici pour l'\''ouvrir :** %s/%s/compare/main...%s?expand=1\n\nCopiez-y le rapport ci-dessous comme description.\n\n---\n\n%s' "$BRANCH" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BRANCH" "$(cat "$RUNNER_TEMP/description.md")")"
           elif [ "${{ job.status }}" = "success" ]; then
             msg="L'assistant n'a fait aucune modification (doublon, hors sujet ou contenu insuffisant). Détails : $RUN_URL"
           else
