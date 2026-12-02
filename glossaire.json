@@ -1,0 +1,372 @@
+[
+  {
+    "terme": "Accord de bon sens",
+    "definition": "Prémisse du GORAP : avant d'argumenter, on convient avec l'interlocuteur que la raison et le bon sens, plutôt que le ressenti ou la tradition, serviront à juger du vrai.",
+    "provenance": "doc",
+    "noeuds": [
+      "I-bonsens"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Adab",
+    "definition": "Bon comportement, bienséance. Dans la daʿwah : courtoisie, respect de l'interlocuteur et de ce qu'il croit, ton juste.",
+    "provenance": "ajout",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "أدب"
+  },
+  {
+    "terme": "ʿAlaqah",
+    "definition": "Mot coranique (23:14) désignant un stade de l'embryon ; il peut signifier « chose qui s'accroche », « sangsue » ou « caillot de sang ».",
+    "provenance": "doc",
+    "noeuds": [
+      "R-signes"
+    ],
+    "statut": "À vérifier",
+    "arabe": "علقة"
+  },
+  {
+    "terme": "Al-Amīn",
+    "definition": "« Le digne de confiance » : surnom donné au Prophète ﷺ par les Mecquois avant la révélation.",
+    "provenance": "doc",
+    "noeuds": [
+      "P-menteur"
+    ],
+    "statut": "À vérifier",
+    "arabe": "الأمين"
+  },
+  {
+    "terme": "Amānah",
+    "definition": "Dépôt confié, loyauté. Dans les valeurs du Hub : l'honnêteté intellectuelle (ne jamais présenter une référence non vérifiée comme sûre).",
+    "provenance": "ajout",
+    "noeuds": [],
+    "statut": "À vérifier",
+    "arabe": "أمانة"
+  },
+  {
+    "terme": "Argument cosmologique (kalām)",
+    "definition": "Famille d'arguments selon lesquels l'univers a commencé et a donc une cause. La version dite « du kalām » s'appuie sur l'impossibilité d'un passé infini.",
+    "provenance": "ajout",
+    "noeuds": [
+      "G-commencement",
+      "G-kalam"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Baṣīrah",
+    "definition": "Clairvoyance fondée sur une preuve claire. Le verset 12:108 indique que l'appel à Allah se fait « sur baṣīrah » : il faut comprendre ce à quoi l'on appelle.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appel"
+    ],
+    "statut": "À vérifier",
+    "arabe": "بصيرة"
+  },
+  {
+    "terme": "Chahāda (shahāda)",
+    "definition": "Attestation de foi : « J'atteste qu'il n'y a de divinité digne d'adoration qu'Allah et j'atteste que Muhammad est le Messager d'Allah. » Elle fait entrer dans l'islam.",
+    "provenance": "doc",
+    "noeuds": [
+      "S",
+      "S-inviter"
+    ],
+    "statut": "À vérifier",
+    "arabe": "الشهادة"
+  },
+  {
+    "terme": "Contingence",
+    "definition": "Caractère de ce qui pourrait ne pas exister et dépend d'autre chose pour exister. L'argument de la contingence conclut à un être nécessaire.",
+    "provenance": "ajout",
+    "noeuds": [
+      "G-contingence"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Daʿwah",
+    "definition": "Racine d-ʿ-w : appeler, inviter. Au sens islamique, l'appel à l'islam, qui englobe « ordonner le bien et interdire le mal ». Chez iERA : l'appel des non-musulmans à l'islam.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-def"
+    ],
+    "statut": "À vérifier",
+    "arabe": "دعوة"
+  },
+  {
+    "terme": "Dāʿī (pl. duʿāt)",
+    "definition": "Celui ou celle qui appelle à l'islam.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "داعي / دعاة"
+  },
+  {
+    "terme": "Expiation substitutive",
+    "definition": "Doctrine chrétienne selon laquelle la mort de Jésus sur la croix paie pour les péchés de l'humanité. Le module Christianisme la discute sous l'angle de la justice.",
+    "provenance": "mixte",
+    "noeuds": [
+      "L-salut"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Farḍ kifāyah",
+    "definition": "Obligation collective : si un nombre suffisant de musulmans l'accomplit, les autres en sont déchargés ; si personne ne le fait, tous sont responsables. Statut de la daʿwah selon la plupart des savants (selon les Fondations).",
+    "provenance": "doc",
+    "noeuds": [
+      "F-oblig"
+    ],
+    "statut": "À vérifier",
+    "arabe": "فرض كفاية"
+  },
+  {
+    "terme": "Fitrah",
+    "definition": "Disposition naturelle et innée à reconnaître et adorer Allah. « Chaque enfant naît sur la fitrah » (Muslim) ; voir aussi 7:172.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appele"
+    ],
+    "statut": "À vérifier",
+    "arabe": "فطرة"
+  },
+  {
+    "terme": "GORAP (DU RAP)",
+    "definition": "Méthode de conversation iERA : God (existence de Dieu), Oneness (Unicité), Revelation (Révélation), Prophethood (Prophétie). En français : Dieu, Unicité, Révélation, Prophétie.",
+    "provenance": "doc",
+    "noeuds": [
+      "root"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Ghuluw",
+    "definition": "Exagération, excès dans la religion, contre lequel le Prophète ﷺ a mis en garde (Ibn Mājah 3029).",
+    "provenance": "mixte",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "غلو"
+  },
+  {
+    "terme": "Ḥikmah",
+    "definition": "Sagesse. Premier des trois registres de 16:125 ; le Fiqh de la daʿwah l'interprète comme le Coran et la Sunna, adaptés à ceux à qui il suffit de savoir qu'une chose vient de Dieu.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appele"
+    ],
+    "statut": "À vérifier",
+    "arabe": "حكمة"
+  },
+  {
+    "terme": "Ikhlāṣ",
+    "definition": "Sincérité : agir pour Allah seul. Première qualité du dāʿī.",
+    "provenance": "mixte",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "إخلاص"
+  },
+  {
+    "terme": "Iḥsān",
+    "definition": "Excellence, faire les choses de la meilleure manière.",
+    "provenance": "ajout",
+    "noeuds": [],
+    "statut": "À vérifier",
+    "arabe": "إحسان"
+  },
+  {
+    "terme": "ʿIlm",
+    "definition": "Connaissance, science religieuse. Le dāʿī transmet ce qu'il sait et dit « je ne sais pas » sinon.",
+    "provenance": "mixte",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "علم"
+  },
+  {
+    "terme": "Inimitabilité (iʿjāz)",
+    "definition": "Caractère inimitable du Coran : le défi (2:23) de produire une sourate semblable.",
+    "provenance": "mixte",
+    "noeuds": [
+      "R-inimitabilite"
+    ],
+    "statut": "À vérifier",
+    "arabe": "إعجاز"
+  },
+  {
+    "terme": "Initiation",
+    "definition": "Dans le GORAP : ce que l'on fait pour transformer une conversation ordinaire en conversation de daʿwah (caractère, concept, accord).",
+    "provenance": "doc",
+    "noeuds": [
+      "I-3etapes"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Jidāl bi-llatī hiya aḥsan",
+    "definition": "« Discuter avec eux de la meilleure façon » (16:125). Registre destiné à ceux qui demandent une explication rationnelle ; c'est le registre principal du GORAP.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appele"
+    ],
+    "statut": "À vérifier",
+    "arabe": "جادلهم بالتي هي أحسن"
+  },
+  {
+    "terme": "Kursī et ʿArsh",
+    "definition": "Le Repose-pieds et le Trône d'Allah, évoqués pour faire sentir l'immensité de la création face à son Créateur.",
+    "provenance": "doc",
+    "noeuds": [
+      "C-fils"
+    ],
+    "statut": "À vérifier",
+    "arabe": "الكرسي / العرش"
+  },
+  {
+    "terme": "Al-Maʿrūf et al-Munkar",
+    "definition": "Le convenable (le bien reconnu) et le blâmable. « Ordonner le maʿrūf et interdire le munkar » (3:104).",
+    "provenance": "doc",
+    "noeuds": [
+      "F-def"
+    ],
+    "statut": "À vérifier",
+    "arabe": "المعروف / المنكر"
+  },
+  {
+    "terme": "Mawʿiẓah ḥasanah",
+    "definition": "« Belle exhortation » (16:125) : un rappel touchant (la mort, l'au-delà), pour ceux que le cœur mène davantage que l'argument.",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appele"
+    ],
+    "statut": "À vérifier",
+    "arabe": "موعظة حسنة"
+  },
+  {
+    "terme": "Principe anthropique",
+    "definition": "Idée selon laquelle nous ne pouvons observer qu'un univers compatible avec notre existence. Souvent opposé aux arguments du réglage fin.",
+    "provenance": "ajout",
+    "noeuds": [
+      "G-ordre",
+      "G-obj-hasard"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Raḥmah",
+    "definition": "Miséricorde, compassion envers l'interlocuteur.",
+    "provenance": "ajout",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "رحمة"
+  },
+  {
+    "terme": "Réglage fin",
+    "definition": "Constat que certaines constantes et lois de l'univers doivent avoir des valeurs très précises pour permettre la vie ; base de l'argument de l'ordre.",
+    "provenance": "mixte",
+    "noeuds": [
+      "G-ordre"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Régression à l'infini",
+    "definition": "Chaîne de causes ou de créateurs sans premier terme. Le GORAP soutient qu'elle est impossible, d'où un Créateur incréé.",
+    "provenance": "doc",
+    "noeuds": [
+      "O-regression"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Rifq",
+    "definition": "Douceur. « La douceur n'accompagne une chose sans l'embellir » (Muslim).",
+    "provenance": "doc",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "رفق"
+  },
+  {
+    "terme": "Aṣ-Ṣamad",
+    "definition": "Nom divin de la sourate 112, rendu dans les documents par « Celui dont tout a besoin et qui n'a besoin de rien ».",
+    "provenance": "doc",
+    "noeuds": [
+      "O-attributs"
+    ],
+    "statut": "À vérifier",
+    "arabe": "الصمد"
+  },
+  {
+    "terme": "Shirk",
+    "definition": "Associer quoi que ce soit à Allah dans ce qui Lui revient. Le « shirk caché » désigne l'ostentation dans l'adoration (Ibn Mājah 4204).",
+    "provenance": "mixte",
+    "noeuds": [
+      "F-appelant"
+    ],
+    "statut": "À vérifier",
+    "arabe": "شرك"
+  },
+  {
+    "terme": "Ṭāghūt",
+    "definition": "Tout ce qui est adoré en dehors d'Allah (16:36 : « Adorez Allah et écartez-vous du ṭāghūt »).",
+    "provenance": "mixte",
+    "noeuds": [
+      "F-appel"
+    ],
+    "statut": "À vérifier",
+    "arabe": "طاغوت"
+  },
+  {
+    "terme": "Tawbah",
+    "definition": "Repentir. Conditions données par le module Christianisme : remords, demande sincère de pardon, réparation du tort, effort pour ne pas recommencer.",
+    "provenance": "doc",
+    "noeuds": [
+      "L-salut"
+    ],
+    "statut": "À vérifier",
+    "arabe": "توبة"
+  },
+  {
+    "terme": "Tawḥīd",
+    "definition": "Unicité d'Allah, cœur du message de tous les prophètes et premier objet de la daʿwah.",
+    "provenance": "doc",
+    "noeuds": [
+      "O",
+      "F-appel"
+    ],
+    "statut": "À vérifier",
+    "arabe": "توحيد"
+  },
+  {
+    "terme": "Trilemme (menteur, trompé, véridique)",
+    "definition": "Raisonnement par élimination appliqué à la prétention prophétique de Muhammad ﷺ.",
+    "provenance": "doc",
+    "noeuds": [
+      "P-trilemme"
+    ],
+    "statut": "À vérifier"
+  },
+  {
+    "terme": "Trinité",
+    "definition": "Doctrine chrétienne d'un seul Dieu en trois personnes (Père, Fils, Saint-Esprit). Souvent présentée comme un « mystère » ; à exposer fidèlement avant de la discuter.",
+    "provenance": "ajout",
+    "noeuds": [
+      "C-mystere",
+      "C-jesus-dieu"
+    ],
+    "statut": "À vérifier"
+  }
+]

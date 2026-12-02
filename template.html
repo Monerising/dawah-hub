@@ -1,0 +1,534 @@
+<title>Carte GORAP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<style>
+/* Layout : barre d'onglets en haut ; vue Carte = outils | arbre zoomable | fiche détaillée. Couleur = étape GORAP, forme = type, bordure = provenance. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #eaeef2;
+  --fg: #17212b;
+  --muted: #5a6876;
+  --line: #d3dae1;
+  --accent: #1d5c63;
+  --warn-bg: #fff4e0;
+  --warn-fg: #8a4b00;
+  --warn-dot: #e08a00;
+  --ajout: #7b55c7;
+  --e-F: #7a6a55; --e-I: #4f6d8a; --e-G: #2f6fd0; --e-O: #138a72;
+  --e-L: #7b55c7; --e-R: #b96f0c; --e-P: #c2414b; --e-S: #5f7d22; --e-root: #17212b;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-ar: "Noto Naskh Arabic", "Geeza Pro", "Arial", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #182028; --surface-2: #212b35; --fg: #e6ebf0; --muted: #9aa7b4; --line: #2e3a46;
+    --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0;
+    --e-F: #b9a68a; --e-I: #8fb0d0; --e-G: #6fa3f2; --e-O: #4cc7a9; --e-L: #b49cf0; --e-R: #eaa94a; --e-P: #f07a83; --e-S: #a3c766; --e-root: #e6ebf0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182028; --surface-2: #212b35; --fg: #e6ebf0; --muted: #9aa7b4; --line: #2e3a46;
+  --accent: #5fb3bb; --warn-bg: #3a2a10; --warn-fg: #ffc874; --warn-dot: #ffad33; --ajout: #b49cf0;
+  --e-F: #b9a68a; --e-I: #8fb0d0; --e-G: #6fa3f2; --e-O: #4cc7a9; --e-L: #b49cf0; --e-R: #eaa94a; --e-P: #f07a83; --e-S: #a3c766; --e-root: #e6ebf0;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ar { font-family: var(--font-ar); direction: rtl; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand h1 { font-size: 1.2rem; letter-spacing: -0.01em; }
+.brand .ver { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
+nav.tabs a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; white-space: nowrap; font-weight: 700; font-size: 0.9rem; }
+nav.tabs a[aria-current="page"] { color: var(--fg); background: var(--surface-2); }
+.status { margin-left: auto; font-size: 0.8rem; color: var(--warn-fg); background: var(--warn-bg); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.view { flex: 1; min-height: 0; }
+.view[hidden] { display: none !important; }
+.page { overflow-y: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.page-inner { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.lede { color: var(--muted); max-width: 65ch; margin: 0; }
+
+/* ---- Carte ---- */
+#v-carte { display: grid; grid-template-columns: 1fr minmax(320px, 400px); min-height: 0; }
+.canvas-wrap { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+#tree { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; background:
+  radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 22px 22px; }
+.toolbar { position: absolute; top: 10px; left: max(10px, env(safe-area-inset-left, 0px)); right: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+.toolbar > * { pointer-events: auto; }
+.search { position: relative; }
+.search input { width: min(240px, 60vw); padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.results { position: absolute; top: calc(100% + 4px); left: 0; width: min(320px, 85vw); max-height: 300px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); z-index: 4; }
+.results button { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 8px 10px; border: 0; background: none; cursor: pointer; }
+.results button:hover, .results button:focus-visible { background: var(--surface-2); }
+.btn { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+select.btn { padding-right: 6px; }
+.legend { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); bottom: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.75rem; display: flex; flex-direction: column; gap: 6px; max-width: calc(100% - 20px); }
+.legend .row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.legend .k { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--muted); }
+.legend summary { cursor: pointer; font-weight: 700; color: var(--fg); }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+svg text { fill: var(--fg); font-family: var(--font-body); }
+.link { fill: none; stroke-width: 1.6px; stroke-opacity: 0.45; }
+.node { cursor: pointer; }
+.node .lbl { font-size: 13px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.node.etape .lbl { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.node.root .lbl { font-size: 20px; }
+.node .count { font-size: 11px; fill: var(--muted); }
+.node.dim { opacity: 0.22; }
+.node.sel .lbl { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.node .halo { fill: none; stroke: var(--accent); stroke-width: 2.5px; opacity: 0; }
+.node.sel .halo { opacity: 1; }
+
+/* ---- Fiche détaillée ---- */
+aside.detail { border-left: 1px solid var(--line); background: var(--surface); overflow-y: auto; min-width: 0; padding: 18px 20px 40px; padding-right: max(20px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.detail .close { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; color: var(--muted); }
+.chip.step { color: #fff; border: 0; font-weight: 700; }
+.chip.doc { border-color: var(--accent); color: var(--accent); }
+.chip.ajout { border-style: dashed; border-color: var(--ajout); color: var(--ajout); }
+.chip.mixte { border-color: var(--ajout); color: var(--ajout); }
+.detail h2 { font-size: 1.35rem; }
+.detail p { margin: 0; }
+.detail h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-body); margin-bottom: 6px; }
+.detail ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ref { font-size: 0.82rem; background: var(--surface-2); padding: 2px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 10px 12px; }
+.warn h3 { color: var(--warn-fg); }
+.verif li::marker { content: "☐  "; }
+.src { font-size: 0.85rem; color: var(--muted); }
+.src b { color: var(--fg); font-weight: 700; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.empty { color: var(--muted); }
+.empty h2 { color: var(--fg); margin-bottom: 8px; }
+
+/* ---- Parcours ---- */
+.profiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+.steps li::before { content: ""; position: absolute; left: 16px; top: 30px; bottom: 0; width: 2px; background: var(--line); }
+.steps li:last-child::before { display: none; }
+.steps .num { width: 32px; height: 32px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; font-family: var(--font-display); }
+.steps .body { min-width: 0; padding-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+.steps .body .muted { color: var(--muted); font-size: 0.9rem; }
+.note-box { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.note-box ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+/* ---- Glossaire ---- */
+.gl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gl-tools input { flex: 1 1 220px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+dl.gl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.gl-item { border-top: 1px solid var(--line); padding: 14px 0; display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 6px 24px; }
+.gl-item dt { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; flex-direction: column; gap: 2px; }
+.gl-item dt .ar { font-size: 1.15rem; color: var(--muted); font-weight: 500; text-align: left; }
+.gl-item dd { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+
+/* ---- Sources ---- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.card h3 { font-size: 1rem; }
+.card .meta { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.alerts { display: flex; flex-direction: column; gap: 10px; }
+.alert { border-left: 3px solid var(--warn-dot); background: var(--surface); padding: 10px 14px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.alert .kind { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warn-fg); font-weight: 700; }
+code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+@media (max-width: 760px) {
+  #v-carte { grid-template-columns: 1fr; }
+  aside.detail { position: fixed; left: 0; right: 0; bottom: 0; max-height: 62vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgb(0 0 0 / 0.2); z-index: 6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  aside.detail.closed { display: none; }
+  .detail .close { display: block; align-self: flex-end; }
+  .legend:not([open]) { max-width: 160px; }
+  .gl-item { grid-template-columns: 1fr; }
+  .status { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="brand"><h1>Carte GORAP</h1><span class="ver" id="ver"></span></div>
+  <nav class="tabs" aria-label="Vues">
+    <a href="#carte" data-v="carte">Carte</a>
+    <a href="#parcours" data-v="parcours">Parcours par profil</a>
+    <a href="#glossaire" data-v="glossaire">Glossaire</a>
+    <a href="#sources" data-v="sources">Sources et vigilance</a>
+  </nav>
+  <span class="status" title="Aucun contenu n'est encore validé par un relecteur">Brouillon · à valider</span>
+</header>
+
+<main>
+  <section class="view" id="v-carte" aria-label="Carte">
+    <div class="canvas-wrap">
+      <svg id="tree" role="img" aria-label="Carte mentale GORAP"></svg>
+      <div class="toolbar">
+        <div class="search">
+          <input id="q" type="search" placeholder="Chercher un argument, un verset…" autocomplete="off" aria-label="Rechercher dans la carte">
+          <div class="results" id="results" hidden></div>
+        </div>
+        <select id="profil" class="btn" aria-label="Mettre en évidence un profil">
+          <option value="">Tous les profils</option>
+        </select>
+        <button class="btn" id="b-verif" aria-pressed="false">À vérifier</button>
+        <button class="btn" id="b-ajout" aria-pressed="false">Ajouts IA</button>
+        <button class="btn" id="b-expand">Tout déplier</button>
+        <button class="btn" id="b-fit">Recentrer</button>
+      </div>
+      <details class="legend" id="legend">
+        <summary>Légende</summary>
+        <div class="row" id="lg-steps"></div>
+        <div class="row">
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Argument</span>
+          <span class="k"><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" transform="rotate(45 6 6)" fill="var(--muted)"/></svg>Objection</span>
+          <span class="k"><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="2" fill="var(--muted)"/></svg>Méthode</span>
+          <span class="k"><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--muted)"/></svg>Notion</span>
+        </div>
+        <div class="row">
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Documents</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--surface)" stroke="var(--ajout)" stroke-width="1.6" stroke-dasharray="2 1.6"/></svg>Ajout IA</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--ajout)" stroke-width="1.6"/></svg>Documents + ajout</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="var(--warn-dot)"/></svg>À vérifier</span>
+        </div>
+      </details>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <section class="view page" id="v-parcours" aria-label="Parcours" hidden>
+    <div class="page-inner">
+      <div><h2>Parcours par profil</h2><p class="lede">Le chemin type d'une conversation selon l'interlocuteur. Chaque étape renvoie à la carte. Les parcours sont des suggestions : le GORAP est une carte, pas un script.</p></div>
+      <div class="profiles" id="profile-btns" role="tablist" aria-label="Profils"></div>
+      <div id="profile-body"></div>
+    </div>
+  </section>
+
+  <section class="view page" id="v-glossaire" aria-label="Glossaire" hidden>
+    <div class="page-inner">
+      <div><h2>Glossaire</h2><p class="lede">Les termes de la carte, avec leur origine. Les définitions marquées « Ajout IA » sont à relire par le référent.</p></div>
+      <div class="gl-tools"><input id="gq" type="search" placeholder="Filtrer les termes…" aria-label="Filtrer le glossaire"><span class="chip" id="gcount"></span></div>
+      <dl class="gl" id="gl"></dl>
+    </div>
+  </section>
+
+  <section class="view page" id="v-sources" aria-label="Sources et vigilance" hidden>
+    <div class="page-inner">
+      <div><h2>Sources et vigilance</h2><p class="lede">D'où vient chaque élément, et tout ce qui doit être contrôlé avant d'utiliser la carte en formation.</p></div>
+      <div class="cards" id="src-cards"></div>
+      <h2>Vérifications effectuées</h2>
+      <p class="lede" id="regles"></p>
+      <div class="alerts" id="verifs"></div>
+      <h2>Points à traiter</h2>
+      <div class="gl-tools">
+        <button class="btn" data-af="all" aria-pressed="true">Tout</button>
+        <button class="btn" data-af="vig" aria-pressed="false">Vigilance</button>
+        <button class="btn" data-af="ver" aria-pressed="false">À vérifier</button>
+        <span class="chip" id="acount"></span>
+      </div>
+      <div class="alerts" id="alerts"></div>
+      <div class="note-box">
+        <h3>Enrichir la carte</h3>
+        <p class="lede">Les données sont dans <code>carte.json</code> et <code>glossaire.json</code> (dossier <code>carte-gorap</code> du projet). Pour ajouter un argument, une source ou un profil, envoyez-le dans le fil du projet : il sera placé sous la bonne étape, relié à l'existant, et les doublons ou contradictions seront signalés ici.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const CARTE = /*__CARTE__*/null;
+const GLOSSAIRE = /*__GLOSSAIRE__*/null;
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byId = new Map(CARTE.noeuds.map(n => [n.id, n]));
+const steps = new Map(CARTE.etapes.map(e => [e.id, e]));
+const docs = new Map(CARTE.sources.map(s => [s.id, s]));
+const profils = new Map(CARTE.profils.map(p => [p.id, p]));
+const stepColor = id => `var(--e-${id || "root"})`;
+const TYPES = CARTE.meta.types;
+const PROV = { doc: "Documents", ajout: "Ajout IA", mixte: "Documents + ajout" };
+const needsCheck = n => (n.a_verifier && n.a_verifier.length) || (n.vigilance && n.vigilance.length);
+const glossFor = id => GLOSSAIRE.filter(t => t.noeuds.includes(id));
+$("#ver").textContent = `v${CARTE.meta.version} · ${new Date(CARTE.meta.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}`;
+
+/* ---------- Arbre ---------- */
+const childrenOf = new Map();
+CARTE.noeuds.forEach(n => { if (n.parent) { if (!childrenOf.has(n.parent)) childrenOf.set(n.parent, []); childrenOf.get(n.parent).push(n); } });
+function build(n) { const kids = childrenOf.get(n.id) || []; return { ...n, children: kids.map(build) }; }
+const root = d3.hierarchy(build(byId.get("root")));
+root.descendants().forEach(d => { d._children = d.children; d.id = d.data.id; });
+const collapse = d => { if (d.children) { d.children.forEach(collapse); if (d.depth >= 1) d.children = null; } };
+root.children.forEach(collapse);
+
+const svg = d3.select("#tree");
+const g = svg.append("g");
+const gLinks = g.append("g"), gNodes = g.append("g");
+const zoom = d3.zoom().scaleExtent([0.25, 2.5]).on("zoom", e => g.attr("transform", e.transform));
+svg.call(zoom).on("dblclick.zoom", null);
+const DX = 30, DY = 250;
+let state = { sel: null, profil: "", verif: false, ajout: false };
+
+function shape(sel) {
+  sel.each(function (d) {
+    const s = d3.select(this); s.selectAll(".mk").remove();
+    const t = d.data.type, prov = d.data.provenance, c = stepColor(d.data.etape);
+    let el;
+    const r = t === "etape" ? (d.depth === 0 ? 10 : 8) : 6;
+    if (t === "objection") el = s.insert("rect", ".lbl").attr("x", -5).attr("y", -5).attr("width", 10).attr("height", 10).attr("transform", "rotate(45)");
+    else if (t === "methode") el = s.insert("rect", ".lbl").attr("x", -5.5).attr("y", -5.5).attr("width", 11).attr("height", 11).attr("rx", 2);
+    else if (t === "notion") el = s.insert("path", ".lbl").attr("d", "M0,-6.5 L6.5,5 L-6.5,5 Z");
+    else el = s.insert("circle", ".lbl").attr("r", r);
+    el.attr("class", "mk");
+    if (prov === "ajout") el.attr("fill", "var(--surface)").attr("stroke", "var(--ajout)").attr("stroke-width", 2).attr("stroke-dasharray", "3 2");
+    else if (prov === "mixte") el.attr("fill", c).attr("stroke", "var(--ajout)").attr("stroke-width", 2);
+    else el.attr("fill", c).attr("stroke", "var(--bg)").attr("stroke-width", 1.5);
+    if (d._children && !d.children) s.insert("circle", ".mk").attr("class", "mk").attr("r", r + 4).attr("fill", "none").attr("stroke", c).attr("stroke-width", 1.4).attr("stroke-dasharray", "2 2");
+    if (needsCheck(d.data)) s.append("circle").attr("class", "mk").attr("cx", 7).attr("cy", -7).attr("r", 3.2).attr("fill", "var(--warn-dot)");
+  });
+}
+
+function update(focus) {
+  const layout = d3.tree().nodeSize([DX, DY]).separation((a, b) => (a.parent === b.parent ? 1 : 1.3));
+  layout(root);
+  const nodes = root.descendants(), links = root.links();
+  const link = gLinks.selectAll("path").data(links, d => d.target.id);
+  link.exit().remove();
+  link.enter().append("path").attr("class", "link").merge(link)
+    .attr("stroke", d => stepColor(d.target.data.etape))
+    .attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+  const node = gNodes.selectAll("g.node").data(nodes, d => d.id);
+  node.exit().remove();
+  const ne = node.enter().append("g").attr("tabindex", 0).attr("role", "button")
+    .on("click", (e, d) => onNode(d, e))
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onNode(d, e); } });
+  ne.append("circle").attr("class", "halo").attr("r", 13);
+  ne.append("text").attr("class", "lbl").attr("dy", "0.32em").attr("x", 14);
+  ne.append("text").attr("class", "count").attr("dy", "0.32em");
+  const all = ne.merge(node);
+  all.attr("transform", d => `translate(${d.y},${d.x})`)
+    .attr("class", d => `node ${d.data.type === "etape" ? "etape" : ""} ${d.depth === 0 ? "root" : ""}`)
+    .attr("aria-label", d => `${d.data.titre} (${TYPES[d.data.type] || ""})`);
+  all.select(".lbl").text(d => d.data.titre).attr("x", d => d.depth === 0 ? -16 : 14).attr("text-anchor", d => d.depth === 0 ? "end" : "start");
+  all.select(".count").text(d => (d._children && !d.children) ? `+${d._children.length}` : "")
+    .attr("x", function (d) { const t = this.parentNode.querySelector(".lbl"); return 14 + (t.getComputedTextLength ? t.getComputedTextLength() : 0) + 8; });
+  all.call(shape);
+  applyHighlight();
+  if (focus) center(focus);
+}
+
+function applyHighlight() {
+  gNodes.selectAll("g.node").each(function (d) {
+    const n = d.data;
+    let on = true;
+    if (n.type !== "etape") {
+      if (state.profil && !(n.profils || []).includes(state.profil)) on = false;
+      if (state.verif && !needsCheck(n)) on = false;
+      if (state.ajout && n.provenance === "doc") on = false;
+    }
+    d3.select(this).classed("dim", !on).classed("sel", state.sel === n.id);
+  });
+}
+
+function center(d) {
+  const w = svg.node().clientWidth, h = svg.node().clientHeight;
+  const k = Math.max(0.8, d3.zoomTransform(svg.node()).k);
+  svg.transition().duration(450).call(zoom.transform, d3.zoomIdentity.translate(w * 0.35 - d.y * k, h / 2 - d.x * k).scale(k));
+}
+function fit() {
+  const b = g.node().getBBox(), w = svg.node().clientWidth, h = svg.node().clientHeight;
+  if (!b.width) return;
+  const top = w <= 760 ? 110 : 56;
+  let k = Math.min(1.1, 0.92 * Math.min(w / (b.width + 40), (h - top - 20) / (b.height + 40)));
+  if (w <= 760) k = Math.max(k, 0.72);
+  const tx = b.width * k + 40 <= w ? w / 2 - (b.x + b.width / 2) * k : 24 - b.x * k;
+  svg.transition().duration(450).call(zoom.transform, d3.zoomIdentity.translate(tx, top + (h - top) / 2 - (b.y + b.height / 2) * k).scale(k));
+}
+function expandTo(id) {
+  const d = root.descendants().find(x => x.id === id) || findHidden(id);
+  if (!d) return null;
+  d.ancestors().forEach(a => { if (a._children) a.children = a._children; });
+  return d;
+}
+function findHidden(id) { let out = null; (function walk(d) { if (d.id === id) out = d; (d._children || []).forEach(walk); })(root); return out; }
+function onNode(d, e) {
+  if (d._children) {
+    if (d.children && state.sel === d.id) d.children = null; else d.children = d._children;
+  }
+  select(d.id, false);
+  update();
+}
+function select(id, recenter = true) {
+  state.sel = id;
+  const d = expandTo(id);
+  renderDetail(byId.get(id));
+  update(recenter ? d : null);
+  $("#detail").classList.remove("closed");
+}
+
+/* ---------- Fiche ---------- */
+function renderDetail(n) {
+  const el = $("#detail");
+  if (!n) {
+    el.innerHTML = `<div class="empty"><h2>Comment lire la carte</h2>
+      <p>Chaque branche est une étape du GORAP, dans l'ordre de la conversation. Touchez une étape pour la déplier, puis un élément pour lire sa fiche : résumé, références, sources et points de vigilance.</p></div>
+      <div><h3>Les étapes</h3><ul>${CARTE.etapes.map(e => `<li><button class="linkbtn" data-go="${e.id}"><b style="color:${stepColor(e.id)}">${esc(e.titre)}</b></button> — ${esc(e.description)}</li>`).join("")}</ul></div>
+      <div class="warn"><h3>Statut</h3><p>${esc(CARTE.meta.statut)}</p></div>
+      <div><h3>Provenance</h3><ul>${Object.entries(CARTE.meta.provenance).map(([k, v]) => `<li><b>${PROV[k]}</b> : ${esc(v)}</li>`).join("")}</ul></div>`;
+    return;
+  }
+  const st = steps.get(n.etape);
+  const list = (title, arr, cls = "") => arr && arr.length ? `<div class="${cls}"><h3>${title}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const kids = (childrenOf.get(n.id) || []);
+  const gl = glossFor(n.id);
+  el.innerHTML = `
+    <button class="btn close" id="close">Fermer</button>
+    <div class="chips">
+      ${st ? `<span class="chip step" style="background:${stepColor(st.id)}">${esc(st.code)} · ${esc(st.titre)}</span>` : ""}
+      <span class="chip">${esc(TYPES[n.type] || n.type)}</span>
+      <span class="chip ${n.provenance}">${PROV[n.provenance] || ""}</span>
+    </div>
+    <h2>${esc(n.titre)}</h2>
+    ${n.resume ? `<p>${esc(n.resume)}</p>` : ""}
+    ${list("Points clés", n.points)}
+    ${list("Analogies", n.analogies)}
+    ${n.refs && n.refs.length ? `<div><h3>Références citées</h3><div class="refs">${n.refs.map(r => `<span class="ref">${esc(r)}</span>`).join("")}</div></div>` : ""}
+    ${n.vigilance && n.vigilance.length ? list("Points de vigilance", n.vigilance, "warn") : ""}
+    ${n.a_verifier && n.a_verifier.length ? `<div class="warn verif"><h3>À vérifier avant validation</h3><ul>${n.a_verifier.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${n.sources && n.sources.length ? `<div><h3>Sources</h3><ul class="src">${n.sources.map(s => `<li><b>${esc(docs.get(s.doc)?.titre || s.doc)}</b>${s.loc ? ` — ${esc(s.loc)}` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${kids.length ? `<div><h3>Contient</h3><ul>${kids.map(k => `<li><button class="linkbtn" data-go="${k.id}">${esc(k.titre)}</button></li>`).join("")}</ul></div>` : ""}
+    ${n.liens && n.liens.length ? `<div><h3>Voir aussi</h3><ul>${n.liens.map(l => `<li><button class="linkbtn" data-go="${l}">${esc(byId.get(l)?.titre)}</button></li>`).join("")}</ul></div>` : ""}
+    ${n.profils && n.profils.length ? `<div><h3>Profils concernés</h3><div class="chips">${n.profils.map(p => `<button class="chip linkbtn" style="text-decoration:none" data-profil="${p}">${esc(profils.get(p)?.titre)}</button>`).join("")}</div></div>` : ""}
+    ${gl.length ? `<div><h3>Glossaire</h3><div class="chips">${gl.map(t => `<a class="chip" href="#glossaire" data-term="${esc(t.terme)}">${esc(t.terme)}</a>`).join("")}</div></div>` : ""}`;
+  el.scrollTop = 0;
+}
+$("#detail").addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"); if (go) { select(go.dataset.go); return; }
+  const pf = e.target.closest("[data-profil]"); if (pf) { $("#profil").value = pf.dataset.profil; setProfil(pf.dataset.profil); return; }
+  const tm = e.target.closest("[data-term]"); if (tm) { $("#gq").value = tm.dataset.term; renderGloss(); return; }
+  if (e.target.id === "close") { $("#detail").classList.add("closed"); state.sel = null; applyHighlight(); }
+});
+
+/* ---------- Outils ---------- */
+CARTE.profils.forEach(p => $("#profil").insertAdjacentHTML("beforeend", `<option value="${p.id}">${esc(p.titre)}</option>`));
+$("#lg-steps").innerHTML = CARTE.etapes.map(e => `<span class="k"><span class="sw" style="background:${stepColor(e.id)}"></span>${esc(e.code === e.id ? e.id + " " : "")}${esc(e.titre)}</span>`).join("");
+function setProfil(p) {
+  state.profil = p;
+  if (p) CARTE.noeuds.filter(n => (n.profils || []).includes(p)).forEach(n => expandTo(n.id));
+  update(); if (p) setTimeout(fit, 30);
+}
+$("#profil").addEventListener("change", e => setProfil(e.target.value));
+function toggle(btn, key) {
+  btn.addEventListener("click", () => {
+    state[key] = !state[key]; btn.setAttribute("aria-pressed", state[key]);
+    if (state[key]) CARTE.noeuds.filter(n => key === "verif" ? needsCheck(n) : n.provenance !== "doc").forEach(n => expandTo(n.id));
+    update(); if (state[key]) setTimeout(fit, 30);
+  });
+}
+toggle($("#b-verif"), "verif"); toggle($("#b-ajout"), "ajout");
+let expanded = false;
+$("#b-expand").addEventListener("click", () => {
+  expanded = !expanded;
+  (function walk(d) { if (expanded) { d.children = d._children; (d._children || []).forEach(walk); } })(root);
+  if (!expanded) root.children.forEach(collapse);
+  $("#b-expand").textContent = expanded ? "Replier" : "Tout déplier";
+  update(); setTimeout(fit, 30);
+});
+$("#b-fit").addEventListener("click", fit);
+const q = $("#q"), res = $("#results");
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+q.addEventListener("input", () => {
+  const v = norm(q.value.trim());
+  if (v.length < 2) { res.hidden = true; return; }
+  const hits = CARTE.noeuds.filter(n => norm([n.titre, n.resume, ...(n.refs || []), ...(n.points || []), ...(n.analogies || [])].join(" ")).includes(v)).slice(0, 12);
+  res.innerHTML = hits.length ? hits.map(n => `<button data-go="${n.id}"><span class="sw" style="background:${stepColor(n.etape)}"></span>${esc(n.titre)}</button>`).join("") : `<div style="padding:10px" class="empty">Aucun résultat. Essayez un numéro de verset (ex. 52:35).</div>`;
+  res.hidden = false;
+});
+res.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { res.hidden = true; q.value = ""; select(b.dataset.go); } });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) res.hidden = true; });
+
+/* ---------- Parcours ---------- */
+let curProfil = CARTE.profils[0].id;
+function renderProfils() {
+  $("#profile-btns").innerHTML = CARTE.profils.map(p => `<button class="btn" role="tab" aria-selected="${p.id === curProfil}" aria-pressed="${p.id === curProfil}" data-p="${p.id}">${esc(p.titre)}</button>`).join("");
+  const p = profils.get(curProfil);
+  $("#profile-body").innerHTML = `
+    <div class="note-box"><div class="chips" style="margin-bottom:6px"><span class="chip ${p.provenance}">${PROV[p.provenance]}</span></div><p style="margin:0">${esc(p.description)}</p></div>
+    <ol class="steps" style="margin-top:20px">${p.parcours.map((s, i) => { const n = byId.get(s.noeud); const st = steps.get(n.etape);
+      return `<li><span class="num" style="background:${stepColor(n.etape)}">${esc(st ? st.code : "")}</span>
+        <div class="body"><button class="linkbtn" data-open="${n.id}" style="font-weight:700">${i + 1}. ${esc(n.titre)}</button><span class="muted">${esc(s.conseil)}</span></div></li>`; }).join("")}</ol>
+    ${p.lacunes && p.lacunes.length ? `<div class="warn"><h3 style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-family:var(--font-body)">Lacunes de la base pour ce profil</h3><ul style="margin:6px 0 0;padding-left:1.1em">${p.lacunes.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    <p><button class="btn" data-highlight="${p.id}">Voir ce profil sur la carte</button></p>`;
+}
+$("#v-parcours").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (b) { curProfil = b.dataset.p; renderProfils(); return; }
+  const o = e.target.closest("[data-open]"); if (o) { location.hash = "carte"; setTimeout(() => select(o.dataset.open), 60); return; }
+  const h = e.target.closest("[data-highlight]"); if (h) { location.hash = "carte"; $("#profil").value = h.dataset.highlight; setTimeout(() => setProfil(h.dataset.highlight), 60); }
+});
+
+/* ---------- Glossaire ---------- */
+const sortedGloss = [...GLOSSAIRE].sort((a, b) => norm(a.terme.replace(/^(al-|aṣ-|ʿ)/i, "")).localeCompare(norm(b.terme.replace(/^(al-|aṣ-|ʿ)/i, ""))));
+function renderGloss() {
+  const v = norm($("#gq").value.trim());
+  const items = sortedGloss.filter(t => !v || norm(t.terme + " " + t.definition).includes(v));
+  $("#gcount").textContent = `${items.length} terme${items.length > 1 ? "s" : ""}`;
+  $("#gl").innerHTML = items.map(t => `<div class="gl-item"><dt>${esc(t.terme)}${t.arabe ? `<span class="ar" lang="ar">${esc(t.arabe)}</span>` : ""}</dt>
+    <dd><span>${esc(t.definition)}</span><div class="chips"><span class="chip ${t.provenance}">${PROV[t.provenance]}</span>${t.noeuds.map(id => `<button class="chip linkbtn" style="text-decoration:none" data-open="${id}">→ ${esc(byId.get(id)?.titre)}</button>`).join("")}</div></dd></div>`).join("")
+    || `<p class="empty">Aucun terme ne correspond. Proposez-le dans le fil du projet pour l'ajouter.</p>`;
+}
+$("#gq").addEventListener("input", renderGloss);
+$("#gl").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) { location.hash = "carte"; setTimeout(() => select(o.dataset.open), 60); } });
+
+/* ---------- Sources ---------- */
+function renderSources() {
+  $("#src-cards").innerHTML = CARTE.sources.map(s => { const c = CARTE.noeuds.filter(n => (n.sources || []).some(x => x.doc === s.id)).length;
+    return `<div class="card"><h3>${esc(s.titre)}</h3><p style="margin:0">${esc(s.role)}</p><span class="meta">${esc(s.fichier)}</span><span class="chip" style="align-self:flex-start">${c} élément${c > 1 ? "s" : ""} de la carte</span></div>`; }).join("");
+  renderAlerts("all");
+  $("#regles").textContent = (CARTE.meta.regles || []).join(" ");
+  $("#verifs").innerHTML = (CARTE.verifications || []).map(v => `<div class="alert" style="border-left-color:var(--accent)"><span class="kind" style="color:var(--accent)">${esc(v.statut)}</span><b>${esc(v.sujet)}</b><span>${esc(v.conclusion)}</span><span class="src">${v.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 48))}</a>`).join(" · ")}</span></div>`).join("");
+}
+function renderAlerts(f) {
+  const rows = [];
+  CARTE.noeuds.forEach(n => {
+    if (f !== "ver") (n.vigilance || []).forEach(x => rows.push({ n, k: "Vigilance", x }));
+    if (f !== "vig") (n.a_verifier || []).forEach(x => rows.push({ n, k: "À vérifier", x }));
+  });
+  $("#acount").textContent = `${rows.length} point${rows.length > 1 ? "s" : ""}`;
+  $("#alerts").innerHTML = rows.map(r => `<div class="alert" style="border-left-color:${stepColor(r.n.etape)}"><span class="kind">${r.k} · ${esc(steps.get(r.n.etape)?.titre || "")}</span><span>${esc(r.x)}</span><button class="linkbtn" data-open="${r.n.id}">${esc(r.n.titre)}</button></div>`).join("");
+}
+$("#v-sources").addEventListener("click", e => {
+  const b = e.target.closest("[data-af]"); if (b) { document.querySelectorAll("[data-af]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderAlerts(b.dataset.af); return; }
+  const o = e.target.closest("[data-open]"); if (o) { location.hash = "carte"; setTimeout(() => select(o.dataset.open), 60); }
+});
+
+/* ---------- Routage ---------- */
+const VIEWS = ["carte", "parcours", "glossaire", "sources"];
+let fitted = false;
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "carte";
+  VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; });
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "carte") { update(); if (!fitted) { fitted = true; setTimeout(fit, 20); } }
+}
+window.addEventListener("hashchange", route);
+if (window.innerWidth <= 760) $("#detail").classList.add("closed");
+renderDetail(null); renderProfils(); renderGloss(); renderSources(); route();
+window.addEventListener("resize", () => { if (!$("#v-carte").hidden) fit(); });
+</script>
