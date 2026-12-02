@@ -3,21 +3,28 @@ Usage : python3 outils/ajout.py
 Format de ajout.json (toutes les clés sont facultatives) :
 {
   "noeuds":    [ {id, parent, etape, type, titre, resume, points?, analogies?, refs?, profils?, liens?, sources?, vigilance?, a_verifier} ],
-  "completer": [ {id, points?, analogies?, refs?, vigilance?, a_verifier?, liens?, profils?} ],   # ajoute à un élément existant
+  "completer": [ {id, texte, vigilance?, a_verifier?} ],   # apport du membre sur un élément existant (champ « apports »)
   "profils":   [ {id, titre, description, parcours: [ {noeud, conseil} ]} ],
   "parcours":  [ {profil, noeud, conseil} ],                                                     # ajoute une étape à un profil existant
   "sources":   [ {id, titre, role} ],
   "termes":    [ {terme, arabe?, definition, noeuds: [ids]} ]
 }
-La provenance « apport » et la contribution (n° de la trouvaille, auteur, date) sont ajoutées automatiquement."""
-import json, pathlib, subprocess, sys
+La provenance « apport » et la contribution {auteur (Samir, Jallal Din ou Abd-Aldjalil, lu dans le formulaire), date, issue} sont ajoutées automatiquement."""
+import json, pathlib, re, subprocess, sys
 d = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(d / "outils"))
 from glossaire import ajouter_terme
 
 issue = json.loads((d / ".trouvaille" / "issue.json").read_text(encoding="utf-8"))
 ajout = json.loads((d / ".trouvaille" / "ajout.json").read_text(encoding="utf-8"))
-contrib = {"issue": issue["number"], "auteur": issue["author"]["login"], "date": issue["createdAt"][:10]}
+EQUIPE = ["Samir", "Jallal Din", "Abd-Aldjalil"]
+# Le formulaire produit « ### Auteur » suivi du nom choisi dans la liste déroulante.
+corps = issue.get("body") or ""
+m = re.search(r"^###\s*Auteur\s*\n+\s*(.+?)\s*$", corps, re.M)
+auteur = m.group(1).strip() if m else ""
+if auteur not in EQUIPE:
+    sys.exit(f"Auteur absent ou inconnu dans la trouvaille : « {auteur} ». Attendu : {', '.join(EQUIPE)}. Rien n'a été modifié.")
+contrib = {"auteur": auteur, "date": issue["createdAt"][:10], "issue": issue["number"]}
 carte_f = d / "carte.json"
 carte = json.loads(carte_f.read_text(encoding="utf-8"))
 noeuds = {n["id"]: n for n in carte["noeuds"]}
@@ -39,12 +46,12 @@ for c in ajout.get("completer", []):
     n = noeuds.get(c["id"])
     if not n:
         erreurs.append(f"completer : id inconnu {c['id']}"); continue
-    for k, v in c.items():
-        if k == "id": continue
+    if c.get("texte", "").strip():  # l'apport du membre reste à part, crédité à son nom
+        n.setdefault("apports", []).append({**contrib, "texte": c["texte"].strip()})
+    for k in ("vigilance", "a_verifier"):  # remarques de l'assistant (contradiction, référence à vérifier)
         n.setdefault(k, [])
-        n[k] += [x for x in v if x not in n[k]]
-    if n["provenance"] == "doc": n["provenance"] = "mixte"
-    notes.append(f"{c['id']} complété (provenance : {n['provenance']}, à signaler dans le rapport)")
+        n[k] += [x for x in c.get(k, []) if x not in n[k]]
+    notes.append(f"{c['id']} complété par {auteur} (à signaler dans le rapport)")
 for p in ajout.get("profils", []):
     if p["id"] in profils:
         erreurs.append(f"profil déjà existant : {p['id']}"); continue
@@ -67,7 +74,7 @@ sauvegarde = (carte_f.read_bytes(), gloss_f.read_bytes())
 carte_f.write_text(json.dumps(carte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 for t in ajout.get("termes", []):
     try:
-        ajouter_terme(t["terme"], t.get("arabe", ""), t["definition"], "Apport équipe", ",".join(t.get("noeuds", [])))
+        ajouter_terme(t["terme"], t.get("arabe", ""), t["definition"], "Apport équipe", ",".join(t.get("noeuds", [])), auteur)
         notes.append(f"terme ajouté : {t['terme']}")
     except ValueError as e:
         notes.append(str(e))
