@@ -1,14 +1,14 @@
 {
   "meta": {
     "titre": "Carte GORAP — Da'wah Squad Hub",
-    "version": "0.2",
+    "version": "0.3",
     "date": "2026-12-02",
     "statut": "Brouillon : aucune fiche n'est validée. Tout contenu reste « à vérifier » tant qu'un relecteur humain ne l'a pas contrôlé.",
     "provenance": {
-      "doc": "Tiré des documents fournis par l'équipe (supports iERA / Mission Dawah dans /knowledge).",
-      "ajout": "Ajout de l'assistant (connaissances générales ou analyse critique). À sourcer avant usage.",
-      "mixte": "Contenu des documents, complété ou corrigé par l'assistant (les ajouts sont signalés dans le texte).",
-      "apport": "Apport de l'équipe, envoyé par le formulaire « Proposer une trouvaille » et rangé par l'assistant. À relire et sourcer avant usage."
+      "doc": "Base : tiré des documents fournis par l'équipe (supports iERA / Mission Dawah dans /knowledge).",
+      "apport": "Ajout d'un membre de l'équipe (Samir, Jallal Din ou Abd-Aldjalil), nommé sur chaque élément. À relire et sourcer avant usage.",
+      "ajout": "Ajout de l'assistant IA (connaissances générales ou analyse critique). À sourcer avant usage.",
+      "mixte": "Base complétée ou corrigée par l'assistant IA (les ajouts sont signalés dans le texte)."
     },
     "types": {
       "etape": "Étape GORAP",
@@ -20,7 +20,12 @@
     "regles": [
       "Les « signes du monde naturel » (lectures scientifiques de versets) ne sont jamais présentés comme argument principal : on les évoque en complément, avec prudence, après les arguments de fond."
     ],
-    "depot": "Monerising/dawah-hub"
+    "depot": "Monerising/dawah-hub",
+    "equipe": [
+      "Samir",
+      "Jallal Din",
+      "Abd-Aldjalil"
+    ]
   },
   "etapes": [
     {
@@ -374,6 +379,16 @@
       ],
       "vigilance": [
         "Le classement des trois types est une lecture pédagogique du verset proposée par le document ; présenter la divergence d'interprétation si elle existe (à vérifier dans les tafsīrs)."
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Forme inductive : la croyance en un Créateur est présente dans la plupart des civilisations humaines, ce qui suggère une disposition naturelle vers Dieu (fitrah)."
+        }
+      ],
+      "a_verifier": [
+        "Affirmation anthropologique « la plupart des civilisations » à sourcer."
       ]
     },
     {
@@ -585,6 +600,58 @@
         "chretien",
         "indifferent",
         "curieux"
+      ],
+      "apports": [
+        {
+          "auteur": "Jallal Din",
+          "date": "2026-12-02",
+          "texte": "Le défi est de prouver par une démonstration rationnelle chaque prémisse : obtenir l'accord sur la première avant de passer à la seconde, puis à la conclusion."
+        }
+      ]
+    },
+    {
+      "id": "I-raisonnements",
+      "parent": "I",
+      "etape": "I",
+      "type": "methode",
+      "titre": "Trois types de raisonnement",
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Abd-Aldjalil",
+        "date": "2026-12-02"
+      },
+      "resume": "Déductif : la conclusion est vraie si les prémisses sont vraies. Inductif : les indices rendent la conclusion probable. Abductif : on retient l'explication la plus plausible des faits observés. Savoir lequel on utilise permet d'annoncer honnêtement la force de chaque argument.",
+      "points": [
+        "Déductif : « Tout ce qui commence à exister a une cause ; l'univers a commencé ; donc il a une cause » · « Les vérités morales objectives exigent un fondement objectif ; elles existent ; donc elles en ont un » · « Si Dieu existe et révèle un message authentique, il doit être suivi ; l'islam est ce message ; donc il doit être suivi ».",
+        "Inductif : prophéties attribuées à Muhammad ﷺ qui se sont réalisées · préservation remarquablement stable du Coran · croyance en un Créateur présente dans la plupart des civilisations (fitrah).",
+        "Abductif : l'univers existe et a commencé, la meilleure explication est un Créateur · les constantes physiques sont finement réglées, la meilleure explication est un Concepteur · cohérence, impact et préservation du Coran, la meilleure explication est une origine divine.",
+        "Le Coran et la Sunna ne se contentent pas d'affirmer, ils argumentent (16:125) : ces outils ne sont pas une importation étrangère, raisonner avec soin suit un modèle prophétique."
+      ],
+      "refs": [
+        "Coran 16:125"
+      ],
+      "sources": [],
+      "profils": [
+        "athee",
+        "agnostique"
+      ],
+      "liens": [
+        "G-commencement",
+        "G-moral",
+        "G-ordre",
+        "G-huduth",
+        "O-ordre",
+        "R-preservation",
+        "P-trompe",
+        "F-appele",
+        "I-bonsens"
+      ],
+      "vigilance": [
+        "[Ajout IA] Un argument inductif ou abductif donne une conclusion probable, pas certaine : le dire à l'interlocuteur renforce la crédibilité (amānah). Les supports iERA présentent souvent ces mêmes points comme des preuves certaines.",
+        "[Ajout IA] L'exemple inductif des prophéties suppose déjà l'authenticité et l'antériorité des hadiths concernés."
+      ],
+      "a_verifier": [
+        "Classement des exemples à relire par le référent."
       ]
     },
     {
@@ -653,7 +720,8 @@
         "indifferent"
       ],
       "vigilance": [
-        "Prémisse surestimée : « les scientifiques s'accordent : l'univers n'est pas éternel » et « si on inverse l'expansion, l'univers cesse d'exister ». La cosmologie décrit un état initial chaud et dense ; ce qui précède reste discuté. Formuler prudemment et s'appuyer aussi sur les arguments philosophiques (voir compléments). [Analyse IA, chat du 7 nov.]"
+        "Prémisse surestimée : « les scientifiques s'accordent : l'univers n'est pas éternel » et « si on inverse l'expansion, l'univers cesse d'exister ». La cosmologie décrit un état initial chaud et dense ; ce qui précède reste discuté. Formuler prudemment et s'appuyer aussi sur les arguments philosophiques (voir compléments). [Analyse IA, chat du 7 nov.]",
+        "Convergence : la remarque d'Abd-Aldjalil sur le statut empirique de la prémisse 2 rejoint la vigilance déjà notée par l'IA. Point à retenir pour la formation."
       ],
       "a_verifier": [
         "Texte arabe de 52:35-36 à reprendre depuis un muṣḥaf vérifié.",
@@ -662,7 +730,21 @@
       "liens": [
         "G-kalam",
         "G-contingence",
-        "O-regression"
+        "O-regression",
+        "G-huduth",
+        "I-raisonnements"
+      ],
+      "apports": [
+        {
+          "auteur": "Jallal Din",
+          "date": "2026-12-02",
+          "texte": "La prémisse « tout ce qui commence à exister a une cause » doit d'abord être démontrée, avec l'accord de la personne, avant de passer à la suivante. Anticiper « pourquoi tout devrait-il avoir commencé à exister ? » (voir dalīl al-ḥudūth)."
+        },
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "La structure est déductive, mais la prémisse 2 (l'univers a commencé) repose en partie sur des données empiriques : le Big Bang, même très bien corroboré, reste une théorie physique, pas un théorème logique. L'argument n'est donc pas entièrement déductif. C'est pourquoi certains philosophes jugent l'argument de la contingence plus fort."
+        }
       ]
     },
     {
@@ -743,6 +825,13 @@
       "liens": [
         "O-ordre",
         "G-obj-hasard"
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Forme abductive : les constantes physiques sont extrêmement réglées pour permettre la vie ; la meilleure explication est un Concepteur intelligent. Cette formulation porte sur les constantes, comme le recommande la vigilance ci-dessous."
+        }
       ]
     },
     {
@@ -779,6 +868,42 @@
       ]
     },
     {
+      "id": "G-huduth",
+      "parent": "G",
+      "etape": "G",
+      "type": "argument",
+      "titre": "Dalīl al-ḥudūth (preuve par l'origination)",
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Jallal Din",
+        "date": "2026-12-02"
+      },
+      "resume": "Forme classique des théologiens de l'argument cosmologique : tout ce qui change a commencé à exister ; l'univers change ; donc l'univers a un début (et donc une cause).",
+      "points": [
+        "Méthode : démontrer rationnellement chaque prémisse et obtenir l'accord de l'interlocuteur avant de passer à la suivante, puis à la conclusion.",
+        "Anticiper la question « pourquoi tout devrait-il avoir commencé à exister ? »."
+      ],
+      "sources": [],
+      "profils": [
+        "athee",
+        "agnostique"
+      ],
+      "liens": [
+        "G-commencement",
+        "G-kalam",
+        "G-contingence",
+        "I-accord"
+      ],
+      "vigilance": [
+        "[Ajout IA] Doublon partiel : même famille que « Complément : impossibilité d'un passé infini » (ajout IA). À fusionner lors de la validation, en gardant le nom classique.",
+        "[Ajout IA] La prémisse « tout ce qui change a commencé » est la plus discutée : l'objection type est un univers éternellement changeant. Les théologiens y répondent par l'impossibilité d'une série infinie de changements passés, ce qui renvoie à l'argument du passé infini."
+      ],
+      "a_verifier": [
+        "Sources classiques de l'argument (ouvrages de kalām) à identifier.",
+        "Formulation arabe et terminologie à faire relire."
+      ]
+    },
+    {
       "id": "G-contingence",
       "parent": "G",
       "etape": "G",
@@ -801,13 +926,52 @@
         "agnostique"
       ],
       "vigilance": [
-        "Objections : l'univers comme « fait brut », le statut du principe de raison suffisante."
+        "Objections : l'univers comme « fait brut », le statut du principe de raison suffisante.",
+        "[Ajout IA] Nom classique : dalīl (ou burhān) al-imkān, al-mumkin désignant « le contingent ». Avicenne le développe notamment dans al-Ishārāt wa-t-tanbīhāt (à vérifier). Al-Ghazālī a critiqué la thèse avicennienne d'un monde éternel : présenter les deux voies sans les opposer."
       ],
       "a_verifier": [
         "Sources à ajouter."
       ],
       "liens": [
-        "O-attributs"
+        "O-attributs",
+        "G-huduth",
+        "O-regression"
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Dalīl al-imkān : « pourquoi existe-t-il quelque chose plutôt que rien ? ». Pour Avicenne, même un univers éternel avec une infinité de causes aurait besoin d'un Être nécessaire : l'argument ne dépend pas de l'impossibilité de la régression infinie. Image : une chaîne d'une infinité de maillons doit être suspendue à un crochet, sinon aucun maillon ne serait soutenu."
+        }
+      ]
+    },
+    {
+      "id": "G-moral",
+      "parent": "G",
+      "etape": "G",
+      "type": "argument",
+      "titre": "Argument moral (vérités morales objectives)",
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Abd-Aldjalil",
+        "date": "2026-12-02"
+      },
+      "resume": "Les vérités morales objectives exigent un fondement objectif. Elles existent. Donc elles ont un fondement objectif, que le théiste identifie à Dieu.",
+      "sources": [],
+      "profils": [
+        "athee",
+        "agnostique"
+      ],
+      "liens": [
+        "I-raisonnements",
+        "L-mal"
+      ],
+      "vigilance": [
+        "[Ajout IA] La prémisse 2 (il existe des vérités morales objectives) est rejetée par une partie des athées, et d'autres l'acceptent sans Dieu (réalisme moral non théiste). Il faut la justifier, et justifier aussi le passage de « fondement objectif » à « Dieu ».",
+        "[Ajout IA] Lien à faire avec le problème du mal : celui qui juge le mal objectivement mauvais présuppose une morale objective."
+      ],
+      "a_verifier": [
+        "Argument absent des supports iERA : développement et sources à prévoir."
       ]
     },
     {
@@ -1005,7 +1169,11 @@
       ],
       "liens": [
         "O-obj-qui",
-        "G-kalam"
+        "G-kalam",
+        "G-contingence"
+      ],
+      "vigilance": [
+        "[Ajout IA] Les analogies de la table et de la voiture supposent que la régression infinie est impossible, ce qu'un interlocuteur informé contestera. L'argument de la contingence (apport d'Abd-Aldjalil) n'a pas besoin de ce point : le garder en réserve."
       ]
     },
     {
@@ -1102,7 +1270,15 @@
         "indifferent"
       ],
       "vigilance": [
-        "Objection prévisible : des dieux parfaitement d'accord ne produiraient pas de désordre. Préparer la réponse (argument classique du tamānuʿ en ʿaqīdah). [Ajout IA, à sourcer]"
+        "Objection prévisible : des dieux parfaitement d'accord ne produiraient pas de désordre. Préparer la réponse (argument classique du tamānuʿ en ʿaqīdah). [Ajout IA, à sourcer]",
+        "[Ajout IA] Doublon fusionné : la mise en forme d'Abd-Aldjalil porte sur le même verset que cet élément, elle y est ajoutée plutôt que dupliquée. Selon la remarque de Jallal Din, c'est P1 qu'il faut justifier en priorité (pourquoi plusieurs dieux seraient-ils forcément en conflit ?)."
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Forme standard du verset 21:22. P1 : s'il y avait plusieurs dieux, chacun poursuivrait sa propre volonté et l'univers sombrerait dans le désordre. P2 : l'univers n'est ni dans le désordre ni dans la ruine, il est ordonné et réglé. C : il n'y a donc pas plusieurs dieux. Raisonnement en modus tollens (si P alors Q ; non Q ; donc non P), complété par une abduction : la meilleure explication de l'ordre est un Créateur unique et souverain."
+        }
       ]
     },
     {
@@ -1350,6 +1526,13 @@
       ],
       "a_verifier": [
         "Sources sur les manuscrits."
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Forme inductive : le Coran a été préservé depuis ses origines avec une remarquable stabilité, ce qui renforce probablement sa crédibilité. Avec la cohérence et l'impact du texte, c'est aussi un argument abductif (la meilleure explication est une origine divine)."
+        }
       ]
     },
     {
@@ -1693,6 +1876,13 @@
       "refs": [
         "Muslim 8 (hadith de Jibrīl)",
         "Bukhārī 1043 (éclipse)"
+      ],
+      "apports": [
+        {
+          "auteur": "Abd-Aldjalil",
+          "date": "2026-12-02",
+          "texte": "Forme inductive : de nombreuses prophéties attribuées à Muhammad ﷺ se sont réalisées ; il est donc probable qu'il soit prophète."
+        }
       ]
     },
     {
@@ -1936,6 +2126,10 @@
           "conseil": "Si l'interlocuteur conteste la cosmologie : version philosophique (ajout, à sourcer)."
         },
         {
+          "noeud": "G-contingence",
+          "conseil": "Si l'interlocuteur conteste le commencement de l'univers : la contingence ne dépend pas de ce point (apport d'Abd-Aldjalil)."
+        },
+        {
           "noeud": "G-obj-evolution",
           "conseil": "Objection probable : recentrer sur l'origine de l'univers."
         },
@@ -1946,6 +2140,10 @@
         {
           "noeud": "O-attributs",
           "conseil": "Montrer que la conclusion rationnelle décrit un Dieu précis."
+        },
+        {
+          "noeud": "G-moral",
+          "conseil": "Piste possible face à l'objection du mal, à développer (apport d'Abd-Aldjalil)."
         },
         {
           "noeud": "L-mal",
@@ -1962,7 +2160,7 @@
       ],
       "lacunes": [
         "Aucune réponse rédigée à « pas de preuve physique » ni au multivers.",
-        "Pas de fiche sur la morale objective ou la conscience (arguments possibles, à décider)."
+        "Argument moral : ébauche à développer et à sourcer."
       ]
     },
     {

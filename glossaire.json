@@ -368,5 +368,81 @@
       "C-jesus-dieu"
     ],
     "statut": "À vérifier"
+  },
+  {
+    "terme": "Raisonnement déductif",
+    "definition": "Raisonnement dont la conclusion est nécessairement vraie si les prémisses sont vraies.",
+    "provenance": "apport",
+    "noeuds": [
+      "I-raisonnements"
+    ],
+    "statut": "À vérifier",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Raisonnement inductif",
+    "definition": "Raisonnement où les indices rendent la conclusion probable, sans la garantir.",
+    "provenance": "apport",
+    "noeuds": [
+      "I-raisonnements"
+    ],
+    "statut": "À vérifier",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Raisonnement abductif",
+    "definition": "Raisonnement qui retient l'explication la plus plausible des faits observés (« inférence à la meilleure explication »).",
+    "provenance": "apport",
+    "noeuds": [
+      "I-raisonnements",
+      "G-ordre"
+    ],
+    "statut": "À vérifier",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Modus tollens",
+    "definition": "Forme déductive : si P alors Q ; or non Q ; donc non P. Utilisée pour mettre en forme le verset 21:22.",
+    "provenance": "apport",
+    "noeuds": [
+      "O-ordre",
+      "I-raisonnements"
+    ],
+    "statut": "À vérifier",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Dalīl al-ḥudūth",
+    "definition": "Preuve par l'origination : tout ce qui change a commencé à exister ; l'univers change ; donc il a un début. Forme classique de l'argument cosmologique chez les théologiens.",
+    "provenance": "apport",
+    "noeuds": [
+      "G-huduth",
+      "G-kalam"
+    ],
+    "statut": "À vérifier",
+    "arabe": "دليل الحدوث",
+    "auteur": "Jallal Din"
+  },
+  {
+    "terme": "Dalīl al-imkān",
+    "definition": "Preuve par la contingence (al-mumkin : le contingent) : pourquoi existe-t-il quelque chose plutôt que rien ? Même une chaîne infinie de causes contingentes exige un Être nécessaire (Avicenne). Aussi appelée burhān al-imkān.",
+    "provenance": "apport",
+    "noeuds": [
+      "G-contingence"
+    ],
+    "statut": "À vérifier",
+    "arabe": "دليل الإمكان",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Wājib al-wujūd",
+    "definition": "L'Être nécessaire : celui dont l'existence ne dépend de rien d'autre, conclusion de l'argument de la contingence.",
+    "provenance": "ajout",
+    "noeuds": [
+      "G-contingence",
+      "O-attributs"
+    ],
+    "statut": "À vérifier",
+    "arabe": "واجب الوجود"
   }
 ]

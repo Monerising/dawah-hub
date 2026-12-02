@@ -108,6 +108,8 @@ aside.detail { border-left: 1px solid var(--line); background: var(--surface); o
 .chip.doc { border-color: var(--accent); color: var(--accent); }
 .chip.ajout { border-style: dashed; border-color: var(--ajout); color: var(--ajout); }
 .chip.mixte { border-color: var(--ajout); color: var(--ajout); }
+.apports { border-left: 3px solid var(--apport); padding-left: 10px; }
+.apports h3 { color: var(--apport); }
 .chip.apport { border-color: var(--apport); color: var(--apport); border-width: 2px; }
 .detail h2 { font-size: 1.35rem; }
 .detail p { margin: 0; }
@@ -195,7 +197,8 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
           <option value="">Tous les profils</option>
         </select>
         <button class="btn" id="b-verif" aria-pressed="false">À vérifier</button>
-        <button class="btn" id="b-ajout" aria-pressed="false">Ajouts IA et équipe</button>
+        <button class="btn" id="b-equipe" aria-pressed="false">Ajouts équipe</button>
+        <button class="btn" id="b-ajout" aria-pressed="false">Ajouts IA</button>
         <button class="btn" id="b-expand">Tout déplier</button>
         <button class="btn" id="b-fit">Recentrer</button>
       </div>
@@ -209,10 +212,11 @@ code { font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; border
           <span class="k"><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--muted)"/></svg>Notion</span>
         </div>
         <div class="row">
-          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Documents</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Base (documents)</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--apport)" stroke-width="2"/></svg>Ajout équipe</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="3" fill="var(--apport)"/></svg>Complété par l'équipe</span>
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--surface)" stroke="var(--ajout)" stroke-width="1.6" stroke-dasharray="2 1.6"/></svg>Ajout IA</span>
-          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--ajout)" stroke-width="1.6"/></svg>Documents + ajout</span>
-          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--apport)" stroke-width="2"/></svg>Apport équipe</span>
+          <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--muted)" stroke="var(--ajout)" stroke-width="1.6"/></svg>Base + ajout IA</span>
           <span class="k"><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="var(--warn-dot)"/></svg>À vérifier</span>
         </div>
       </details>
@@ -272,7 +276,12 @@ const docs = new Map(CARTE.sources.map(s => [s.id, s]));
 const profils = new Map(CARTE.profils.map(p => [p.id, p]));
 const stepColor = id => `var(--e-${id || "root"})`;
 const TYPES = CARTE.meta.types;
-const PROV = { doc: "Documents", ajout: "Ajout IA", mixte: "Documents + ajout", apport: "Apport équipe" };
+const PROV = { doc: "Base (documents)", apport: "Ajout équipe", ajout: "Ajout IA", mixte: "Base + ajout IA" };
+const PROV_ORDER = ["doc", "apport", "ajout", "mixte"];
+const auteurDe = o => (o && o.contribution && o.contribution.auteur) || (o && o.auteur) || "";
+const provLabel = o => o.provenance === "apport" && auteurDe(o) ? `Ajout équipe · ${auteurDe(o)}` : (PROV[o.provenance] || "");
+const apportsHtml = arr => arr && arr.length ? `<div class="apports"><h3>Ajouts de l'équipe</h3><ul>${arr.map(a => `<li><b>${esc(a.auteur)}</b>${a.date ? ` <span class="src">(${esc(a.date)})</span>` : ""} : ${esc(a.texte)}${a.issue ? ` · <a href="https://github.com/${esc(CARTE.meta.depot)}/issues/${Number(a.issue)}" target="_blank" rel="noopener">trouvaille n° ${Number(a.issue)}</a>` : ""}</li>`).join("")}</ul></div>` : "";
+const estEquipe = n => n.provenance === "apport" || (n.apports && n.apports.length > 0);
 const needsCheck = n => (n.a_verifier && n.a_verifier.length) || (n.vigilance && n.vigilance.length);
 const glossFor = id => GLOSSAIRE.filter(t => t.noeuds.includes(id));
 $("#ver").textContent = `v${CARTE.meta.version} · ${new Date(CARTE.meta.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}`;
@@ -292,7 +301,7 @@ const gLinks = g.append("g"), gNodes = g.append("g");
 const zoom = d3.zoom().scaleExtent([0.25, 2.5]).on("zoom", e => g.attr("transform", e.transform));
 svg.call(zoom).on("dblclick.zoom", null);
 const DX = 30, DY = 250;
-let state = { sel: null, profil: "", verif: false, ajout: false };
+let state = { sel: null, profil: "", verif: false, ajout: false, equipe: false };
 
 function shape(sel) {
   sel.each(function (d) {
@@ -310,6 +319,7 @@ function shape(sel) {
     else if (prov === "apport") el.attr("fill", c).attr("stroke", "var(--apport)").attr("stroke-width", 2.5);
     else el.attr("fill", c).attr("stroke", "var(--bg)").attr("stroke-width", 1.5);
     if (d._children && !d.children) s.insert("circle", ".mk").attr("class", "mk").attr("r", r + 4).attr("fill", "none").attr("stroke", c).attr("stroke-width", 1.4).attr("stroke-dasharray", "2 2");
+    if (d.data.apports && d.data.apports.length) s.append("circle").attr("class", "mk").attr("cx", 7).attr("cy", 7).attr("r", 3.2).attr("fill", "var(--apport)");
     if (needsCheck(d.data)) s.append("circle").attr("class", "mk").attr("cx", 7).attr("cy", -7).attr("r", 3.2).attr("fill", "var(--warn-dot)");
   });
 }
@@ -350,7 +360,8 @@ function applyHighlight() {
     if (n.type !== "etape") {
       if (state.profil && !(n.profils || []).includes(state.profil)) on = false;
       if (state.verif && !needsCheck(n)) on = false;
-      if (state.ajout && n.provenance === "doc") on = false;
+      if (state.ajout && !(n.provenance === "ajout" || n.provenance === "mixte")) on = false;
+      if (state.equipe && !estEquipe(n)) on = false;
     }
     d3.select(this).classed("dim", !on).classed("sel", state.sel === n.id);
   });
@@ -400,7 +411,8 @@ function renderDetail(n) {
       <p>Chaque branche est une étape du GORAP, dans l'ordre de la conversation. Touchez une étape pour la déplier, puis un élément pour lire sa fiche : résumé, références, sources et points de vigilance.</p></div>
       <div><h3>Les étapes</h3><ul>${CARTE.etapes.map(e => `<li><button class="linkbtn" data-go="${e.id}"><b style="color:${stepColor(e.id)}">${esc(e.titre)}</b></button> — ${esc(e.description)}</li>`).join("")}</ul></div>
       <div class="warn"><h3>Statut</h3><p>${esc(CARTE.meta.statut)}</p></div>
-      <div><h3>Provenance</h3><ul>${Object.entries(CARTE.meta.provenance).map(([k, v]) => `<li><b>${PROV[k]}</b> : ${esc(v)}</li>`).join("")}</ul></div>`;
+      <div><h3>Provenance</h3><ul>${PROV_ORDER.filter(k => CARTE.meta.provenance[k]).map(k => `<li><b>${PROV[k]}</b> : ${esc(CARTE.meta.provenance[k])}</li>`).join("")}</ul></div>
+      ${CARTE.meta.equipe ? `<div><h3>Équipe</h3><p>${CARTE.meta.equipe.map(esc).join(", ")}</p></div>` : ""}`;
     return;
   }
   const st = steps.get(n.etape);
@@ -412,16 +424,17 @@ function renderDetail(n) {
     <div class="chips">
       ${st ? `<span class="chip step" style="background:${stepColor(st.id)}">${esc(st.code)} · ${esc(st.titre)}</span>` : ""}
       <span class="chip">${esc(TYPES[n.type] || n.type)}</span>
-      <span class="chip ${n.provenance}">${PROV[n.provenance] || ""}</span>
+      <span class="chip ${n.provenance}">${esc(provLabel(n))}</span>
     </div>
     <h2>${esc(n.titre)}</h2>
     ${n.resume ? `<p>${esc(n.resume)}</p>` : ""}
     ${list("Points clés", n.points)}
     ${list("Analogies", n.analogies)}
+    ${apportsHtml(n.apports)}
     ${n.refs && n.refs.length ? `<div><h3>Références citées</h3><div class="refs">${n.refs.map(r => `<span class="ref">${esc(r)}</span>`).join("")}</div></div>` : ""}
     ${n.vigilance && n.vigilance.length ? list("Points de vigilance", n.vigilance, "warn") : ""}
     ${n.a_verifier && n.a_verifier.length ? `<div class="warn verif"><h3>À vérifier avant validation</h3><ul>${n.a_verifier.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-    ${n.contribution ? `<div class="src">Proposé par ${esc(n.contribution.auteur)} le ${esc(n.contribution.date)} · <a href="https://github.com/${esc(CARTE.meta.depot)}/issues/${Number(n.contribution.issue)}" target="_blank" rel="noopener">trouvaille n° ${Number(n.contribution.issue)}</a></div>` : ""}
+    ${n.contribution ? `<div class="src">Ajouté par <b>${esc(n.contribution.auteur)}</b>${n.contribution.date ? ` le ${esc(n.contribution.date)}` : ""}${n.contribution.issue ? ` · <a href="https://github.com/${esc(CARTE.meta.depot)}/issues/${Number(n.contribution.issue)}" target="_blank" rel="noopener">trouvaille n° ${Number(n.contribution.issue)}</a>` : ""}</div>` : ""}
     ${n.sources && n.sources.length ? `<div><h3>Sources</h3><ul class="src">${n.sources.map(s => `<li><b>${esc(docs.get(s.doc)?.titre || s.doc)}</b>${s.loc ? ` — ${esc(s.loc)}` : ""}</li>`).join("")}</ul></div>` : ""}
     ${kids.length ? `<div><h3>Contient</h3><ul>${kids.map(k => `<li><button class="linkbtn" data-go="${k.id}">${esc(k.titre)}</button></li>`).join("")}</ul></div>` : ""}
     ${n.liens && n.liens.length ? `<div><h3>Voir aussi</h3><ul>${n.liens.map(l => `<li><button class="linkbtn" data-go="${l}">${esc(byId.get(l)?.titre)}</button></li>`).join("")}</ul></div>` : ""}
@@ -448,11 +461,12 @@ $("#profil").addEventListener("change", e => setProfil(e.target.value));
 function toggle(btn, key) {
   btn.addEventListener("click", () => {
     state[key] = !state[key]; btn.setAttribute("aria-pressed", state[key]);
-    if (state[key]) CARTE.noeuds.filter(n => key === "verif" ? needsCheck(n) : n.provenance !== "doc").forEach(n => expandTo(n.id));
+    const keep = { verif: needsCheck, ajout: n => n.provenance === "ajout" || n.provenance === "mixte", equipe: estEquipe }[key];
+    if (state[key]) CARTE.noeuds.filter(keep).forEach(n => expandTo(n.id));
     update(); if (state[key]) setTimeout(fit, 30);
   });
 }
-toggle($("#b-verif"), "verif"); toggle($("#b-ajout"), "ajout");
+toggle($("#b-verif"), "verif"); toggle($("#b-equipe"), "equipe"); toggle($("#b-ajout"), "ajout");
 let expanded = false;
 $("#b-expand").addEventListener("click", () => {
   expanded = !expanded;
@@ -480,7 +494,7 @@ function renderProfils() {
   $("#profile-btns").innerHTML = CARTE.profils.map(p => `<button class="btn" role="tab" aria-selected="${p.id === curProfil}" aria-pressed="${p.id === curProfil}" data-p="${p.id}">${esc(p.titre)}</button>`).join("");
   const p = profils.get(curProfil);
   $("#profile-body").innerHTML = `
-    <div class="note-box"><div class="chips" style="margin-bottom:6px"><span class="chip ${p.provenance}">${PROV[p.provenance]}</span></div><p style="margin:0">${esc(p.description)}</p></div>
+    <div class="note-box"><div class="chips" style="margin-bottom:6px"><span class="chip ${p.provenance}">${esc(provLabel(p))}</span></div><p style="margin:0">${esc(p.description)}</p></div>
     <ol class="steps" style="margin-top:20px">${p.parcours.map((s, i) => { const n = byId.get(s.noeud); const st = steps.get(n.etape);
       return `<li><span class="num" style="background:${stepColor(n.etape)}">${esc(st ? st.code : "")}</span>
         <div class="body"><button class="linkbtn" data-open="${n.id}" style="font-weight:700">${i + 1}. ${esc(n.titre)}</button><span class="muted">${esc(s.conseil)}</span></div></li>`; }).join("")}</ol>
@@ -500,7 +514,7 @@ function renderGloss() {
   const items = sortedGloss.filter(t => !v || norm(t.terme + " " + t.definition).includes(v));
   $("#gcount").textContent = `${items.length} terme${items.length > 1 ? "s" : ""}`;
   $("#gl").innerHTML = items.map(t => `<div class="gl-item"><dt>${esc(t.terme)}${t.arabe ? `<span class="ar" lang="ar">${esc(t.arabe)}</span>` : ""}</dt>
-    <dd><span>${esc(t.definition)}</span><div class="chips"><span class="chip ${t.provenance}">${PROV[t.provenance]}</span>${t.noeuds.map(id => `<button class="chip linkbtn" style="text-decoration:none" data-open="${id}">→ ${esc(byId.get(id)?.titre)}</button>`).join("")}</div></dd></div>`).join("")
+    <dd><span>${esc(t.definition)}</span><div class="chips"><span class="chip ${t.provenance}">${esc(provLabel(t))}</span>${t.noeuds.map(id => `<button class="chip linkbtn" style="text-decoration:none" data-open="${id}">→ ${esc(byId.get(id)?.titre)}</button>`).join("")}</div></dd></div>`).join("")
     || `<p class="empty">Aucun terme ne correspond. Proposez-le avec le bouton « Proposer une trouvaille ».</p>`;
 }
 $("#gq").addEventListener("input", renderGloss);
