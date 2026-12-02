@@ -1,0 +1,112 @@
+# Intègre une trouvaille envoyée par le formulaire « Proposer une trouvaille ».
+# Claude range le contenu dans carte.json / glossaire.xlsx, puis une proposition de modification (PR) est ouverte.
+# Rien n'est publié tant qu'un membre de l'équipe n'a pas relu et fusionné la PR.
+#
+# Déclenchement :
+#  - automatique quand un membre de l'équipe (propriétaire ou collaborateur du dépôt) envoie la trouvaille ;
+#  - pour une trouvaille envoyée par quelqu'un d'extérieur : un membre de l'équipe ajoute l'étiquette « a-traiter ».
+name: Intégrer une trouvaille
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+
+concurrency:
+  group: trouvailles
+  cancel-in-progress: false
+
+jobs:
+  integrer:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'trouvaille') && (
+        (github.event.action == 'opened' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+        || (github.event.action == 'labeled' && github.event.label.name == 'a-traiter')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      NUM: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer openpyxl
+        run: pip install openpyxl
+
+      - name: Récupérer la trouvaille
+        run: |
+          mkdir -p .trouvaille
+          gh issue view "$NUM" --repo "$GITHUB_REPOSITORY" --json number,title,author,body,createdAt > .trouvaille/issue.json
+          python3 outils/index.py
+
+      - name: Intégrer avec Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Lis .github/consignes-trouvaille.md et applique ces consignes à la trouvaille n° ${{ github.event.issue.number }} (.trouvaille/issue.json).
+          # Sonnet + index compact + plafond de tours : environ 0,10 à 0,20 $ par trouvaille.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 15
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Grep,Bash(python3 outils/ajout.py)"
+
+      - name: Vérifier la carte
+        run: python3 build.py
+
+      - name: Préparer la description
+        run: |
+          {
+            echo "Trouvaille #$NUM, intégrée par l'assistant. **À relire avant de fusionner** : une fois fusionnée, elle apparaît sur la carte publiée, marquée « Apport équipe »."
+            echo
+            if [ -f .trouvaille/rapport.md ]; then cat .trouvaille/rapport.md; else echo "_L'assistant n'a pas écrit de rapport._"; fi
+            echo
+            echo "Closes #$NUM"
+          } > "$RUNNER_TEMP/description.md"
+          rm -rf .trouvaille
+
+      # Si l'organisation interdit aux Actions de créer des PR, la branche est quand même poussée :
+      # le commentaire donne alors un lien pour ouvrir la PR en un clic (le texte est dans le commentaire).
+      - name: Ouvrir la proposition de modification
+        id: pr
+        continue-on-error: true
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: trouvaille/${{ github.event.issue.number }}
+          title: "Trouvaille #${{ github.event.issue.number }} : ${{ github.event.issue.title }}"
+          body-path: ${{ runner.temp }}/description.md
+          commit-message: "Intégrer la trouvaille #${{ github.event.issue.number }}"
+          labels: trouvaille
+          delete-branch: true
+
+      - name: Informer sur la trouvaille
+        if: always()
+        env:
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          PR_OUTCOME: ${{ steps.pr.outcome }}
+          BRANCH: trouvaille/${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$PR_URL" ]; then
+            msg="Merci ! La trouvaille a été rangée dans une proposition de modification : $PR_URL. Elle sera publiée après relecture par l'équipe."
+          elif [ "$PR_OUTCOME" = "failure" ] && git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            msg="$(printf 'La trouvaille a été intégrée sur la branche `%s`, mais GitHub ne permet pas à l'\''action d'\''ouvrir la proposition elle-même.\n\n**Un membre de l'\''équipe doit cliquer ici pour l'\''ouvrir :** %s/%s/compare/main...%s?expand=1\n\nCopiez-y le rapport ci-dessous comme description.\n\n---\n\n%s' "$BRANCH" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BRANCH" "$(cat "$RUNNER_TEMP/description.md")")"
+          elif [ "${{ job.status }}" = "success" ]; then
+            msg="L'assistant n'a fait aucune modification (doublon, hors sujet ou contenu insuffisant). Détails : $RUN_URL"
+          else
+            msg="L'intégration a échoué. Un membre de l'équipe peut relancer en retirant puis remettant l'étiquette « a-traiter ». Détails : $RUN_URL"
+          fi
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$msg"
+          gh issue edit "$NUM" --repo "$GITHUB_REPOSITORY" --remove-label a-traiter || true
