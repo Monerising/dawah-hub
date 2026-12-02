@@ -384,13 +384,14 @@ function fit() {
 function expandTo(id) {
   const d = root.descendants().find(x => x.id === id) || findHidden(id);
   if (!d) return null;
-  d.ancestors().forEach(a => { if (a._children) a.children = a._children; });
+  // Seuls les ancêtres sont dépliés : l'élément lui-même garde son état (déplié ou replié).
+  (d.parent ? d.parent.ancestors() : []).forEach(a => { if (a._children) a.children = a._children; });
   return d;
 }
 function findHidden(id) { let out = null; (function walk(d) { if (d.id === id) out = d; (d._children || []).forEach(walk); })(root); return out; }
 function onNode(d, e) {
   if (d._children) {
-    if (d.children && state.sel === d.id) d.children = null; else d.children = d._children;
+    d.children = d.children ? null : d._children; // un clic déplie, le suivant replie
   }
   select(d.id, false);
   update();
