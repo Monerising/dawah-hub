@@ -1,8 +1,8 @@
 {
   "meta": {
     "titre": "Carte GORAP — Da'wah Squad Hub",
-    "version": "0.4",
-    "date": "2026-12-02",
+    "version": "0.5",
+    "date": "2026-12-03",
     "statut": "Brouillon : aucune fiche n'est validée. Tout contenu reste « à vérifier » tant qu'un relecteur humain ne l'a pas contrôlé.",
     "provenance": {
       "doc": "Base : tiré des documents fournis par l'équipe (supports iERA / Mission Dawah dans /knowledge).",
@@ -1597,6 +1597,95 @@
           "date": "2026-12-02",
           "texte": "Forme inductive : le Coran a été préservé depuis ses origines avec une remarquable stabilité, ce qui renforce probablement sa crédibilité. Avec la cohérence et l'impact du texte, c'est aussi un argument abductif (la meilleure explication est une origine divine)."
         }
+      ],
+      "liens": [
+        "R-isnad"
+      ]
+    },
+    {
+      "id": "R-isnad",
+      "parent": "R",
+      "etape": "R",
+      "type": "argument",
+      "titre": "L'isnād : comment on vérifie les paroles du Prophète ﷺ",
+      "resume": "Chaque hadith se compose d'une chaîne de garants (isnād) et d'un contenu (matn). Les savants n'ont accepté comme authentique (ṣaḥīḥ) que les récits passant cinq filtres cumulatifs, en s'appuyant sur des dictionnaires biographiques des rapporteurs. La Sunna n'est donc pas une rumeur transmise au hasard.",
+      "points": [
+        "Accroche : « Si on te rapporte une information importante, tu demandes : qui te l'a dit, et d'où le tient-il ? En islam, cette exigence de traçabilité s'appelle l'isnād. »",
+        "Analogie : un certificat de traçabilité, la chaîne de custody d'une preuve judiciaire, la bibliographie vérifiée d'un chercheur.",
+        "Le fil de transmission : le Prophète ﷺ → Compagnon (ṣaḥābī, témoin direct) → Successeur (tābiʿī) → génération suivante → compilateurs (al-Bukhārī, Muslim…) qui vérifient et fixent par écrit.",
+        "Les 5 filtres du ṣaḥīḥ : 1) chaîne continue (ittiṣāl as-sanad), sinon munqaṭiʿ ou mursal ; 2) probité de chaque rapporteur (ʿadālah) ; 3) exactitude de la mémoire ou des écrits (ḍabṭ) ; 4) pas de contradiction avec des rapporteurs plus fiables (ʿadam ash-shudhūdh) ; 5) pas de défaut caché (ʿadam al-ʿillah). Un seul critère manquant suffit à refuser le récit comme ṣaḥīḥ.",
+        "ʿIlm ar-rijāl : la science des biographies (dates, villes, voyages, maîtres, élèves) permet de vérifier si deux rapporteurs ont pu se rencontrer.",
+        "Al-jarḥ wa at-taʿdīl : l'évaluation critique des rapporteurs, sans complaisance, même envers un proche ou un homme pieux dont la mémoire avait faibli.",
+        "« L'isnād fait partie de la religion ; sans l'isnād, n'importe qui dirait n'importe quoi. » (ʿAbdullāh ibn al-Mubārak, m. 181 H) : الإسناد من الدين، ولولا الإسناد لقال من شاء ما شاء."
+      ],
+      "refs": [
+        "Muslim, Muqaddimah du Ṣaḥīḥ (parole d'Ibn al-Mubārak)"
+      ],
+      "sources": [],
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Abd-Aldjalil",
+        "date": "2026-12-03"
+      },
+      "profils": [
+        "chretien",
+        "athee",
+        "agnostique",
+        "curieux"
+      ],
+      "liens": [
+        "R-preservation",
+        "R-isnad-obj",
+        "I-raisonnements"
+      ],
+      "vigilance": [
+        "Sous-titre du guide : « l'islam a inventé la première méthode historique de vérification des sources », « système unique dans l'histoire humaine ». Formule trop absolue face à un interlocuteur informé : dire plutôt que la méthode de l'isnād est sans équivalent par son ampleur et sa systématisation.",
+        "« Plus de 500 000 rapporteurs » : chiffre souvent attribué à l'orientaliste A. Sprenger (préface à l'édition d'al-Iṣābah d'Ibn Ḥajar, 1856). Ordre de grandeur à citer avec sa source, pas comme un compte exact.",
+        "« Un seul mensonge connu disqualifie à vie » : simplification. Le mensonge porte atteinte à la ʿadālah ; la règle d'un rejet définitif est surtout formulée pour celui qui a menti sur le Prophète ﷺ, avec divergence sur l'effet du repentir.",
+        "Place dans le GORAP : l'isnād authentifie la Sunna, pas le Coran (dont la préservation repose surtout sur la transmission massive, voir « Préservation du Coran »). À utiliser quand l'interlocuteur conteste les hadiths."
+      ],
+      "a_verifier": [
+        "Chiffre des 500 000 rapporteurs et sa source exacte."
+      ]
+    },
+    {
+      "id": "R-isnad-obj",
+      "parent": "R-isnad",
+      "etape": "R",
+      "type": "objection",
+      "titre": "Objections sur les hadiths",
+      "resume": "Trois objections fréquentes et les réponses proposées par le guide.",
+      "points": [
+        "« Les hadiths ont été écrits 200 ans après, c'est du téléphone arabe. » Le téléphone arabe, c'est une seule ligne orale sans vérification. Ici : on écrivait dès la première génération, les récits circulaient par de nombreuses voies parallèles, et al-Bukhārī et Muslim ont compilé des chaînes déjà vérifiées et écrites par leurs maîtres.",
+        "« Pourquoi existe-t-il des hadiths faibles (ḍaʿīf) ou inventés (mawḍūʿ) ? » Justement parce que le système fonctionne : savoir classer des récits comme faibles ou fabriqués prouve l'existence d'une méthode pour trier.",
+        "« Un rapporteur a pu inventer une belle chaîne. » La comparaison des voies de transmission entre savants de villes différentes (Médine, Koufa, Bagdad, Khorassan) démasquait le faussaire isolé."
+      ],
+      "refs": [
+        "Bukhārī 113 (ʿAbdullāh ibn ʿAmr écrivait les hadiths)"
+      ],
+      "sources": [],
+      "provenance": "apport",
+      "contribution": {
+        "auteur": "Abd-Aldjalil",
+        "date": "2026-12-03"
+      },
+      "profils": [
+        "athee",
+        "chretien",
+        "agnostique"
+      ],
+      "liens": [
+        "R-isnad",
+        "R-objections"
+      ],
+      "vigilance": [
+        "Exemple du guide : le feuillet (ṣaḥīfah) de Hammām ibn Munabbih. Hammām est un Successeur (tābiʿī), élève d'Abū Hurayrah : son feuillet montre l'écrit au Ier siècle de l'hégire, pas « à l'époque des Compagnons » au sens strict. [Ajout IA] Exemple plus direct : ʿAbdullāh ibn ʿAmr, Compagnon, qui écrivait les hadiths (Bukhārī 113).",
+        "« 200 ans après » : al-Bukhārī meurt en 256 H, mais des recueils écrits existaient avant lui (Muwaṭṭaʾ de Mālik, m. 179 H ; Muṣannaf de ʿAbd ar-Razzāq, m. 211 H).",
+        "Le guide appelle ce recoupement iʿtibār « géographique ». Dans la terminologie, l'iʿtibār est la recherche des voies concordantes (mutābaʿāt et shawāhid), quelle que soit la ville. Corriger le terme en formation.",
+        "Un interlocuteur informé citera la critique académique (Goldziher, Schacht) : ces réponses ne la traitent pas. Fiche à prévoir si le besoin se présente."
+      ],
+      "a_verifier": [
+        "Bukhārī 113 et les dates de Mālik et ʿAbd ar-Razzāq (ajout IA)."
       ]
     },
     {
@@ -2564,6 +2653,14 @@
       "sources": [
         "https://quran.com/2/133",
         "https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya133.html"
+      ]
+    },
+    {
+      "sujet": "Guide isnād (Abd-Aldjalil) : citation d'Ibn al-Mubārak",
+      "conclusion": "Authentique : « الإسناد من الدين، ولولا الإسناد لقال من شاء ما شاء » figure dans la Muqaddimah du Ṣaḥīḥ de Muslim. Les 5 conditions du ṣaḥīḥ sont la définition classique. Nuancés : « première méthode / unique », « 500 000 rapporteurs », Hammām présenté comme de l'époque des Compagnons, sens d'iʿtibār.",
+      "statut": "tranché (citation) ; à vérifier (chiffre)",
+      "sources": [
+        "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%B5%D8%AD%D9%8A%D8%AD_%D9%85%D8%B3%D9%84%D9%85"
       ]
     }
   ]
