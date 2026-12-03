@@ -459,5 +459,72 @@
     "statut": "À vérifier",
     "arabe": "مسلم / مسلمون",
     "auteur": "Jallal Din"
+  },
+  {
+    "terme": "Isnād (sanad)",
+    "definition": "Chaîne des garants qui ont transmis un hadith, de rapporteur en rapporteur jusqu'au Prophète ﷺ. « L'isnād fait partie de la religion » (Ibn al-Mubārak, Muqaddimah de Muslim).",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad"
+    ],
+    "statut": "À vérifier",
+    "arabe": "إسناد",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Matn",
+    "definition": "Le contenu d'un hadith (parole ou acte rapporté), par opposition à sa chaîne (isnād).",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad"
+    ],
+    "statut": "À vérifier",
+    "arabe": "متن",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Ṣaḥīḥ",
+    "definition": "Hadith authentique : chaîne continue, rapporteurs probes (ʿadālah) et exacts (ḍabṭ), sans contradiction avec plus fiable (shudhūdh) ni défaut caché (ʿillah).",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad"
+    ],
+    "statut": "À vérifier",
+    "arabe": "صحيح",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Ḍaʿīf / Mawḍūʿ",
+    "definition": "Ḍaʿīf : hadith faible, qui ne remplit pas une des conditions du ṣaḥīḥ. Mawḍūʿ : récit inventé et faussement attribué au Prophète ﷺ.",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad",
+      "R-isnad-obj"
+    ],
+    "statut": "À vérifier",
+    "arabe": "ضعيف / موضوع",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "ʿIlm ar-rijāl",
+    "definition": "Science des biographies des rapporteurs (dates, villes, maîtres, élèves), qui permet de vérifier qu'une chaîne est continue.",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad"
+    ],
+    "statut": "À vérifier",
+    "arabe": "علم الرجال",
+    "auteur": "Abd-Aldjalil"
+  },
+  {
+    "terme": "Al-jarḥ wa at-taʿdīl",
+    "definition": "Critique et validation des rapporteurs : évaluer leur probité et l'exactitude de leur mémoire.",
+    "provenance": "apport",
+    "noeuds": [
+      "R-isnad"
+    ],
+    "statut": "À vérifier",
+    "arabe": "الجرح والتعديل",
+    "auteur": "Abd-Aldjalil"
   }
 ]
